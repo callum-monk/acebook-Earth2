@@ -33,11 +33,9 @@ describe("posts service", () => {
         { status: 400 }
       );
 
-      try {
-        await getPosts("testToken");
-      } catch (err) {
-        expect(err.message).toEqual("Unable to fetch posts");
-      }
+      await expect(getPosts("testToken")).rejects.toThrow(
+        "Unable to fetch posts"
+      );
     });
   });
 });

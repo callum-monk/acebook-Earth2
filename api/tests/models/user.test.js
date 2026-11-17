@@ -1,5 +1,5 @@
-require("../mongodb_helper");
-const User = require("../../models/user");
+import "../mongodb_helper.js";
+import User from "../../models/user.js";
 
 describe("User model", () => {
   beforeEach(async () => {

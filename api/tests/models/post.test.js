@@ -1,6 +1,6 @@
-require("../mongodb_helper");
+import "../mongodb_helper.js";
 
-const Post = require("../../models/post");
+import Post from "../../models/post.js";
 
 describe("Post model", () => {
   beforeEach(async () => {

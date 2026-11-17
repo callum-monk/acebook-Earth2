@@ -56,12 +56,11 @@ stack Javascript apps.
 
 We also used...
 
-- [Vite](https://vitejs.dev/guide/) to generate our React Project
-- [Vitest](https://vitest.dev/guide/) for unit testing on the frontend
-- [Jest](https://jestjs.io/) for unit testing on the backend
+- [Vite](https://vite.dev/guide/) to generate our React Project
+- [Vitest](https://vitest.dev/guide/) for unit testing on the frontend and
+  backend
 - [Mongoose](https://mongoosejs.com) to model objects in MongoDB
 - [ESLint](https://eslint.org) for linting
-- [Nodemon](https://nodemon.io/) to reload the server automatically
 
 ## Architecture
 

@@ -1,9 +1,9 @@
-const express = require("express");
+import express from "express";
 const router = express.Router();
 
-const PostsController = require("../controllers/posts");
+import PostsController from "../controllers/posts.js";
 
 router.get("/", PostsController.getAllPosts);
 router.post("/", PostsController.createPost);
 
-module.exports = router;
+export default router;

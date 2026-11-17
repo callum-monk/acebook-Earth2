@@ -25,8 +25,9 @@ There are two common ways to set environment variables when running an app.
    ```
 
 2. The other is to load a file with your environment variables in it. This file
-   is often named `.env`, and it is loaded by your application using a library
-   called `dotenv`.
+   is often named `.env`. Node.js can load it for you with the `--env-file` flag
+   (our api's `npm start` and `npm run dev` scripts do this), or in older
+   projects you will often see a library called `dotenv` used instead.
 
    ```
    MY_ENVIRONMENT_VARIABLE=some_value
@@ -49,7 +50,7 @@ the built-in `import.meta.env` object e.g. `import.meta.env.VITE_BACKEND_URL`
 
 As a security measure, any variables which will be visible to the client need to
 be prefixed with `VITE_`. You can read more about this here:
-https://vitejs.dev/guide/env-and-mode.html
+https://vite.dev/guide/env-and-mode.html
 
 ## Frontend Environment Variables
 

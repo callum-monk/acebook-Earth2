@@ -1,11 +1,10 @@
-const express = require("express");
-const bodyParser = require("body-parser");
-const cors = require("cors");
+import express from "express";
+import cors from "cors";
 
-const usersRouter = require("./routes/users");
-const postsRouter = require("./routes/posts");
-const authenticationRouter = require("./routes/authentication");
-const tokenChecker = require("./middleware/tokenChecker");
+import usersRouter from "./routes/users.js";
+import postsRouter from "./routes/posts.js";
+import authenticationRouter from "./routes/authentication.js";
+import tokenChecker from "./middleware/tokenChecker.js";
 
 const app = express();
 
@@ -15,7 +14,7 @@ const app = express();
 app.use(cors());
 
 // Parse JSON request bodies, made available on `req.body`
-app.use(bodyParser.json());
+app.use(express.json());
 
 // API Routes
 app.use("/users", usersRouter);
@@ -37,4 +36,4 @@ app.use((err, _req, res, _next) => {
   }
 });
 
-module.exports = app;
+export default app;

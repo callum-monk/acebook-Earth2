@@ -1,5 +1,5 @@
-const Post = require("../models/post");
-const { generateToken } = require("../lib/token");
+import Post from "../models/post.js";
+import { generateToken } from "../lib/token.js";
 
 async function getAllPosts(req, res) {
   const posts = await Post.find();
@@ -9,7 +9,7 @@ async function getAllPosts(req, res) {
 
 async function createPost(req, res) {
   const post = new Post(req.body);
-  post.save();
+  await post.save();
 
   const newToken = generateToken(req.user_id);
   res.status(201).json({ message: "Post created", token: newToken });
@@ -20,4 +20,4 @@ const PostsController = {
   createPost: createPost,
 };
 
-module.exports = PostsController;
+export default PostsController;

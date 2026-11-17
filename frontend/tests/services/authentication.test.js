@@ -53,13 +53,9 @@ describe("authentication service", () => {
         status: 403,
       });
 
-      try {
-        await login(testEmail, testPassword);
-      } catch (err) {
-        expect(err.message).toEqual(
-          "Received status 403 when logging in. Expected 201"
-        );
-      }
+      await expect(login(testEmail, testPassword)).rejects.toThrow(
+        "Received status 403 when logging in. Expected 201"
+      );
     });
   });
 
@@ -110,13 +106,9 @@ describe("authentication service", () => {
         }
       );
 
-      try {
-        await signup(testEmail, testPassword);
-      } catch (err) {
-        expect(err.message).toEqual(
-          "Received status 400 when signing up. Expected 201"
-        );
-      }
+      await expect(signup(testEmail, testPassword)).rejects.toThrow(
+        "Received status 400 when signing up. Expected 201"
+      );
     });
   });
 });

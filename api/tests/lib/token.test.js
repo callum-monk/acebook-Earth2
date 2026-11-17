@@ -1,4 +1,4 @@
-const { generateToken, decodeToken } = require("../../lib/token");
+import { generateToken, decodeToken } from "../../lib/token.js";
 
 describe("TokenGenerator", () => {
   describe("jsonwebtoken", () => {

@@ -1,5 +1,5 @@
-const User = require("../models/user");
-const { generateToken } = require("../lib/token");
+import User from "../models/user.js";
+import { generateToken } from "../lib/token.js";
 
 async function createToken(req, res) {
   const email = req.body.email;
@@ -22,4 +22,4 @@ const AuthenticationController = {
   createToken: createToken,
 };
 
-module.exports = AuthenticationController;
+export default AuthenticationController;

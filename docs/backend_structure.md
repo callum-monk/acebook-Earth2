@@ -137,8 +137,8 @@ sent with a vaild token. If it has, it passes on to the next handler, such as
 the posts router. If it has an invalid token, it will send an error response
 back to the client.
 
-`app.js` also uses a couple of third-party middlewares, `cors` and `bodyParser`,
-which you can look up if you are interested.
+`app.js` also uses a couple of other middlewares, `cors` and Express's built-in
+`express.json()`, which you can look up if you are interested.
 
 ### lib
 
