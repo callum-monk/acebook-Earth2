@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+const mongoose = require("mongoose");
 
 // A Schema defines the "shape" of entries in a collection. This is similar to
 // defining the columns of an SQL Database.
@@ -15,4 +15,4 @@ const Post = mongoose.model("Post", PostSchema);
 const dateTimeString = new Date().toLocaleString("en-GB");
 new Post({ message: `Test message, created at ${dateTimeString}` }).save();
 
-export default Post;
+module.exports = Post;

@@ -1,7 +1,7 @@
-import app from "../../app.js";
-import supertest from "supertest";
-import "../mongodb_helper.js";
-import User from "../../models/user.js";
+const app = require("../../app");
+const supertest = require("supertest");
+require("../mongodb_helper");
+const User = require("../../models/user");
 
 describe("/tokens", () => {
   beforeAll(async () => {

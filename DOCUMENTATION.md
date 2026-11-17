@@ -23,4 +23,4 @@ come across something in the project you don't understand.
 | [Backend Structure](./docs/backend_structure.md)          | `app.js`, routers, controllers, models        |
 | [Frontend Structure](./docs/frontend_structure.md)        | `App.jsx`, routes, pages, components          |
 | [Environment Variables](./docs/environment_variables.md)  | `process.env`,`import.meta.env`, `.env` files |
-| [Modules](./docs/modules.md)                              | ES Modules and CommonJS                       |
+| [Modules](./docs/modules.md)                              | `import` vs. `require`                        |

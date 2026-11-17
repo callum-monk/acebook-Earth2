@@ -1,5 +1,5 @@
-import app from "./app.js";
-import { connectToDatabase } from "./db/db.js";
+const app = require("./app.js");
+const { connectToDatabase } = require("./db/db.js");
 
 function listenForRequests() {
   const port = process.env.PORT || 3000;

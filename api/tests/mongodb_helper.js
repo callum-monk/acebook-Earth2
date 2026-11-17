@@ -1,5 +1,5 @@
-import mongoose from "mongoose";
-import { connectToDatabase } from "../db/db.js";
+const mongoose = require("mongoose");
+const { connectToDatabase } = require("../db/db");
 
 beforeAll(async () => {
   await connectToDatabase();

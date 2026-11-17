@@ -1,17 +1,17 @@
 # Modules
 
-Both the backend and the frontend of this project use **ES Modules** (`import`
-and `export`). You will still come across the older **CommonJS** system
-(`require` and `module.exports`) in tutorials, Stack Overflow answers and older
-codebases, so it is important to recognise both.
+You may have noticed that there are two different ways of importing code between
+files being used in this project. The backend uses `require` and the frontend
+uses `import`. It is important to understand how to use both module systems.
 
-This page provides an overview of the two systems and how they came about.
+This page provides an overview of the different systems, along with an
+explanation of why both are used.
 
 Contents:
 
 - [History](#history)
-- [ES Modules](#es-modules)
-- [CommonJS](#commonjs)
+- [Backend - CommonJS](#backend---commonjs)
+- [Frontend - ES Modules](#frontend---es-modules)
 
 ## History
 
@@ -27,58 +27,15 @@ so far, which uses `require` and `module.exports`.
 
 In 2015, a major update to JavaScript was released, called ES6. This included a
 new, definitive, standardised module system named **ES Modules** or (ESM for
-short). The syntax for this is `import` and `export`.
+short). The syntax for this is `import` and `export` which can be found in this
+project's frontend.
 
-Adoption of ES Modules in Node.js was slow at first, mainly due to the existing
-prevalence of CommonJS packages, but modern versions of Node.js fully support
-ESM and it is now the recommended choice for new code. The backend opts in to
-ESM with `"type": "module"` in `api/package.json`.
+Adoption of ES Modules has so far been slow, mainly due to the existing
+prevalance of CommonJS packages and the popularity of NodeJS, but it is getting
+better all the time. At some point soon NodeJS will switch over properly to ESM,
+but until then, CommonJS will remain the standard for backend code.
 
-## ES Modules
-
-Instead of `require` and `module.exports`, ES Modules use `import` and `export`.
-
-### Exporting a single value
-
-To export a single value, we use the `default` keyword:
-
-```js
-export default MyClass;
-```
-
-and then import it with `import`, using `from` to specify the file path:
-
-```js
-import MyClass from "./path/to/other/file.js";
-```
-
-### Exporting multiple values
-
-To export multiple values, we can use the `export` keyword more than once:
-
-```js
-export function add (a, b){
-  return a + b;
-};
-
-export function multiply (a, b){
-  return a * b;
-};
-```
-
-which can then be imported using [destructuring](destructuring-link):
-
-```js
-import { add, multiply } from "./path/to/other/file.js";
-```
-
-> **Note:** In the backend (Node.js), relative imports must include the file
-> extension, e.g. `import User from "../models/user.js";`. The frontend is
-> bundled by Vite, which lets you leave the extension off.
-
-## CommonJS
-
-This project doesn't use CommonJS, but this is what it looks like.
+## Backend - CommonJS
 
 We can set the export of a file using `module.exports`. Each file can have _one
 export only_ , which means that if we want to export multiple files, we need to
@@ -114,6 +71,44 @@ Which can then be imported through [destructuring](destructuring-link):
 
 ```js
 const { MyFirstClass, myFunction } = require("./path/to/other/file.js");
+```
+
+## Frontend - ES Modules
+
+Instead of `require` and `module.exports`, ES Modules use `import` and `export`.
+
+### Exporting a single value
+
+To export a single value, we use the `default` keyword:
+
+```js
+export default MyClass;
+```
+
+and then import it with `import`, using `from` to specify the file path:
+
+```js
+import MyClass from "./path/to/other/file.js";
+```
+
+### Exporting multiple values
+
+To export multiple values, we can use the `export` keyword more than once:
+
+```js
+export function add (a, b){
+  return a + b;
+};
+
+export function multiply (a, b){
+  return a * b;
+};
+```
+
+which can then be imported using [destructuring](destructuring-link):
+
+```js
+import { add, multiply } from "./path/to/other/file.js";
 ```
 
 [destructuring-link]:

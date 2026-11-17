@@ -1,4 +1,4 @@
-import JWT from "jsonwebtoken";
+const JWT = require("jsonwebtoken");
 
 // Middleware function to check for valid tokens
 function tokenChecker(req, res, next) {
@@ -26,4 +26,4 @@ function tokenChecker(req, res, next) {
   }
 }
 
-export default tokenChecker;
+module.exports = tokenChecker;

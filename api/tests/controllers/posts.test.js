@@ -1,11 +1,11 @@
-import request from "supertest";
-import JWT from "jsonwebtoken";
+const request = require("supertest");
+const JWT = require("jsonwebtoken");
 
-import app from "../../app.js";
-import Post from "../../models/post.js";
-import User from "../../models/user.js";
+const app = require("../../app");
+const Post = require("../../models/post");
+const User = require("../../models/user");
 
-import "../mongodb_helper.js";
+require("../mongodb_helper");
 
 const secret = process.env.JWT_SECRET;
 

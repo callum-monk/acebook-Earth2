@@ -1,9 +1,9 @@
-import request from "supertest";
+const request = require("supertest");
 
-import app from "../../app.js";
-import User from "../../models/user.js";
+const app = require("../../app");
+const User = require("../../models/user");
 
-import "../mongodb_helper.js";
+require("../mongodb_helper");
 
 describe("/users", () => {
   beforeEach(async () => {

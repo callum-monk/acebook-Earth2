@@ -26,8 +26,7 @@ There are two common ways to set environment variables when running an app.
 
 2. The other is to load a file with your environment variables in it. This file
    is often named `.env`. Node.js can load it for you with the `--env-file` flag
-   (our api's `npm start` and `npm run dev` scripts do this), or in older
-   projects you will often see a library called `dotenv` used instead.
+   (our api's `npm start` and `npm run dev` scripts do this).
 
    ```
    MY_ENVIRONMENT_VARIABLE=some_value
@@ -72,7 +71,6 @@ The backend api currently uses four environment variables:
   This is the URL that describes the location of the mongodb database, also
   known as a _connection string_. The default value is
   `mongodb://0.0.0.0/acebook`. It consists of three parts:
-
   - `mongodb://` is the _protocol_ of the url, similar to `http://` for http
     requests.
   - `0.0.0.0` is the _host ip_. All 0s means localhost, your local machine.

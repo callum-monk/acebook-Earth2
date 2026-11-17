@@ -1,4 +1,4 @@
-import JWT from "jsonwebtoken";
+const JWT = require("jsonwebtoken");
 const secret = process.env.JWT_SECRET;
 
 /**
@@ -27,4 +27,4 @@ function decodeToken(token) {
   return JWT.decode(token);
 }
 
-export { generateToken, decodeToken };
+module.exports = { generateToken, decodeToken };

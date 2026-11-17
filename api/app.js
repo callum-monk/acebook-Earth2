@@ -1,10 +1,10 @@
-import express from "express";
-import cors from "cors";
+const express = require("express");
+const cors = require("cors");
 
-import usersRouter from "./routes/users.js";
-import postsRouter from "./routes/posts.js";
-import authenticationRouter from "./routes/authentication.js";
-import tokenChecker from "./middleware/tokenChecker.js";
+const usersRouter = require("./routes/users");
+const postsRouter = require("./routes/posts");
+const authenticationRouter = require("./routes/authentication");
+const tokenChecker = require("./middleware/tokenChecker");
 
 const app = express();
 
@@ -36,4 +36,4 @@ app.use((err, _req, res, _next) => {
   }
 });
 
-export default app;
+module.exports = app;

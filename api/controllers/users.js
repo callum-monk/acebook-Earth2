@@ -1,4 +1,4 @@
-import User from "../models/user.js";
+const User = require("../models/user");
 
 async function create(req, res) {
   const email = req.body.email;
@@ -19,4 +19,4 @@ const UsersController = {
   create: create,
 };
 
-export default UsersController;
+module.exports = UsersController;

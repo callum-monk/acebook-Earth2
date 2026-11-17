@@ -1,3 +1,5 @@
+// This config file uses ES module syntax (import/export), which is why it has
+// a .mjs extension. The rest of the api uses CommonJS (require/module.exports).
 import { defineConfig } from "vitest/config";
 import { readFileSync } from "node:fs";
 import { parseEnv } from "node:util";

@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+const mongoose = require("mongoose");
 
 async function connectToDatabase() {
   const mongoDbUrl = process.env.MONGODB_URL;
@@ -17,4 +17,4 @@ async function connectToDatabase() {
   }
 }
 
-export { connectToDatabase };
+module.exports = { connectToDatabase };
