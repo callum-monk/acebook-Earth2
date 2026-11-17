@@ -1,4 +1,5 @@
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { createBrowserRouter } from "react-router";
+import { RouterProvider } from "react-router/dom";
 
 import "./App.css";
 import { HomePage } from "./pages/Home/HomePage";
@@ -6,7 +7,7 @@ import { LoginPage } from "./pages/Login/LoginPage";
 import { SignupPage } from "./pages/Signup/SignupPage";
 import { FeedPage } from "./pages/Feed/FeedPage";
 
-// docs: https://reactrouter.com/en/main/start/overview
+// docs: https://reactrouter.com/start/data/routing
 const router = createBrowserRouter([
   {
     path: "/",

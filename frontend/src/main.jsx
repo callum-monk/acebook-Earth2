@@ -1,5 +1,5 @@
-import ReactDOM from "react-dom/client";
-import React from "react";
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
 
 import App from "./App.jsx";
 import "./index.css";
@@ -8,8 +8,8 @@ import "./index.css";
 // The React application will be inserted into this div.
 const rootElement = document.getElementById("root");
 
-ReactDOM.createRoot(rootElement).render(
-  <React.StrictMode>
+createRoot(rootElement).render(
+  <StrictMode>
     <App />
-  </React.StrictMode>
+  </StrictMode>
 );

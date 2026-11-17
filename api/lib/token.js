@@ -24,7 +24,7 @@ function generateToken(user_id) {
 }
 
 function decodeToken(token) {
-  return JWT.decode(token, secret);
+  return JWT.decode(token);
 }
 
 module.exports = { generateToken, decodeToken };

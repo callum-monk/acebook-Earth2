@@ -37,11 +37,14 @@ If you haven't already, make sure you have node and NVM installed.
    ```
    Then follow the instructions to update your `~/.zshrc`.
 2. Open a new terminal
-3. Install the latest version of [Node.js](https://nodejs.org/en/), (`20.5.0` at
-   time of writing).
+3. Install the version of [Node.js](https://nodejs.org/en/) this project uses
+   (the latest LTS release, Node 26 at time of writing). From the root of the
+   project, run:
    ```
-   nvm install 20
+   nvm install
+   nvm use
    ```
+   This reads the version from the `.nvmrc` file.
 
 ### Set up your project
 

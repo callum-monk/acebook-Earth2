@@ -3,7 +3,7 @@ import { vi } from "vitest";
 
 import { FeedPage } from "../../src/pages/Feed/FeedPage";
 import { getPosts } from "../../src/services/posts";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 // Mocking the getPosts service
 vi.mock("../../src/services/posts", () => {
@@ -12,7 +12,7 @@ vi.mock("../../src/services/posts", () => {
 });
 
 // Mocking React Router's useNavigate function
-vi.mock("react-router-dom", () => {
+vi.mock("react-router", () => {
   const navigateMock = vi.fn();
   const useNavigateMock = () => navigateMock; // Create a mock function for useNavigate
   return { useNavigate: useNavigateMock };
