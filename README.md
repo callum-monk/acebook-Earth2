@@ -23,7 +23,7 @@ the application works.
 
 ### Card wall
 
-REPLACE THIS TEXT WITH A LINK TO YOUR CARD WALL
+[Trello Board: ](https://trello.com/invite/b/6b0d61f1fe06dd12f4d641ff/ATTI583a288b2c463c257812561498208b830EA9FC50/acebook-earth)
 
 ### Quickstart
 
