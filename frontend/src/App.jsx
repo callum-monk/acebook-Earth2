@@ -6,6 +6,7 @@ import { HomePage } from "./pages/Home/HomePage";
 import { LoginPage } from "./pages/Login/LoginPage";
 import { SignupPage } from "./pages/Signup/SignupPage";
 import { FeedPage } from "./pages/Feed/FeedPage";
+import { NewPostPage } from "./pages/NewPost/NewPostPage";
 
 // docs: https://reactrouter.com/start/data/routing
 const router = createBrowserRouter([
@@ -24,6 +25,10 @@ const router = createBrowserRouter([
   {
     path: "/posts",
     element: <FeedPage />,
+  },
+    {
+    path: "/posts/new",
+    element: <NewPostPage />,
   },
 ]);
 

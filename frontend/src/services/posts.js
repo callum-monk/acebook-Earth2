@@ -8,7 +8,6 @@ export async function getPosts(token) {
       Authorization: `Bearer ${token}`,
     },
   };
-
   const response = await fetch(`${BACKEND_URL}/posts`, requestOptions);
 
   if (response.status !== 200) {
@@ -18,3 +17,20 @@ export async function getPosts(token) {
   const data = await response.json();
   return data;
 }
+
+
+export async function createPost(message, token){
+  const response = await fetch(`${BACKEND_URL}/posts`,{
+    method: "POST", 
+    headers: {
+      "Content-Type": "application/json", 
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({message: message}),
+  });
+  if (!response.ok){
+    throw new Error("Unable to create post");
+  }
+  return response.json();
+}
+
