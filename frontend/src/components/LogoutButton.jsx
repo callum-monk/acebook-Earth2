@@ -1,10 +1,11 @@
 import { useNavigate } from "react-router";
 
-function LogoutButton() {
+function LogoutButton(props) {
 	const navigate = useNavigate();
 
 	function logOut() {
 		localStorage.removeItem("token");
+		props.setIsLoggedIn(false);
 		navigate("/");
 	}
 

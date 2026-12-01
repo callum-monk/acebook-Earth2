@@ -1,12 +1,17 @@
 import { Outlet } from "react-router";
 import NavBar from "./NavBar/NavBar";
+import { useState } from "react";
 
 function Layout() {
+	const [isLoggedIn, setIsLoggedIn] = useState(() =>
+		Boolean(localStorage.getItem("token")),
+	);
+
 	return (
 		<>
-			<NavBar />
+			<NavBar isLoggedIn={isLoggedIn} setIsLoggedIn={setIsLoggedIn} />
 			<main>
-				<Outlet />
+				<Outlet context={{ setIsLoggedIn }} />
 			</main>
 		</>
 	);
