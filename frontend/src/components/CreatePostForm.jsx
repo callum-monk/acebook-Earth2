@@ -1,9 +1,7 @@
 import{useState} from "react";
 import{createPost} from "../services/posts";
-import{useNavigate} from "react-router";
 
-export function CreatePostForm({token}){
-    const navigate = useNavigate();
+export function CreatePostForm({token, onPostCreated}){
     const [message, setMessage] = useState("");
     const [error, setError] = useState("");
     const handleSubmit = async (event) => {
@@ -17,9 +15,10 @@ export function CreatePostForm({token}){
             const response = await createPost(message, token);
             if (response.token) {
                 localStorage.setItem("token", response.token);
+                setMessage("");
             }
 
-            navigate("/posts");
+            onPostCreated?.();
         } catch(error){
             setError("Unable to create post");
             console.log(error);
