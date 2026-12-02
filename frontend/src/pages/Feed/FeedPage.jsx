@@ -18,8 +18,8 @@ export function FeedPage() {
 
     getPosts(token)
       .then((data) => {
-        setPosts(data.posts);
         localStorage.setItem("token", data.token);
+        setPosts(data.posts);
       })
       .catch((err) => {
         console.error(err);
@@ -36,7 +36,10 @@ useEffect(()=> {
     <>
       
       <h2>Posts</h2>
-      <CreatePostForm token={localStorage.getItem("token")}/>
+      <CreatePostForm 
+        token={localStorage.getItem("token")}
+        onPostCreated={fetchPosts}
+        />
       <div className="feed" role="feed">
         {posts.map((post) => (
           <Post post={post} key={post._id} />
