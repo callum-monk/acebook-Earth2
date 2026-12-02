@@ -3,7 +3,6 @@ import { useNavigate } from "react-router";
 import { CreatePostForm } from "../../components/CreatePostForm";
 import { getPosts } from "../../services/posts";
 import Post from "../../components/Post";
-import LogoutButton from "../../components/LogoutButton";
 
 export function FeedPage() {
   const [posts, setPosts] = useState([]);
@@ -45,7 +44,6 @@ useEffect(()=> {
           <Post post={post} key={post._id} />
         ))}
       </div>
-      <LogoutButton />
     </>
   );
 }
