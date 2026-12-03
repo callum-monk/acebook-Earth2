@@ -16,15 +16,15 @@ export async function login(email, password) {
 	};
 
 	const response = await fetch(`${BACKEND_URL}/tokens`, requestOptions);
+	const data = await response.json()
 
 	// docs: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/201
 	if (response.status === 201) {
-		let data = await response.json();
+		// let data = await response.json();
 		return data.token;
 	} else {
-		throw new Error(
-			`Received status ${response.status} when logging in. Expected 201`,
-		);
+		console.log(data.errors);
+		throw new Error(data.errors.join(", "));
 	}
 }
 
