@@ -130,8 +130,8 @@ describe("/posts", () => {
       const firstPost = posts[0];
       const secondPost = posts[1];
 
-      expect(firstPost.message).toEqual("howdy!");
-      expect(secondPost.message).toEqual("hola!");
+      expect(posts.length).toEqual(2);
+      expect(posts.map(post=>post.message)).toEqual(expect.arrayContaining(["howdy!", "hola!"]));
     });
 
     test("returns a new token", async () => {
@@ -151,6 +151,28 @@ describe("/posts", () => {
       // iat stands for issued at
       expect(newTokenDecoded.iat > oldTokenDecoded.iat).toEqual(true);
     });
+
+    test("returns post with newest at the top", async () => {
+      const post1 = new Post({message: "This is the first post!", createdAt: new Date("2026-12-01T09:00:00Z")
+      });
+      
+      const post2 = new Post({message: "This is the second post!", createdAt: new Date("2026-12-03T09:00:00Z")
+      });
+
+      await post1.save();
+      await post2.save();
+      
+
+      const response = await request(app)
+        .get("/posts")
+        .set("Authorization", `Bearer ${token}`);
+
+      const posts = response.body.posts;
+
+      expect(posts[0].message).toEqual("This is the second post!");
+      expect(posts[1].message).toEqual("This is the first post!");
+    })
+
   });
 
   describe("GET, when token is missing", () => {
