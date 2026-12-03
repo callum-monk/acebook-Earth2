@@ -1,11 +1,12 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { vi } from "vitest";
+import { beforeEach, vi } from "vitest";
 
 import { useNavigate } from "react-router";
 import { signup } from "../../src/services/authentication";
 
 import { SignupPage } from "../../src/pages/Signup/SignupPage";
+import "@testing-library/jest-dom/vitest";
 
 // Mocking React Router's useNavigate function
 vi.mock("react-router", () => {
@@ -15,6 +16,12 @@ vi.mock("react-router", () => {
 });
 
 // Mocking the signup service
+
+//CHAR COMMENT: Mocking means the fake signup func is not 
+// contacting the backend or running Mongoose validation. 
+// Hence why pw 1234 works
+// Suggest doing all BE validation testing in the BE rather than here
+
 vi.mock("../../src/services/authentication", () => {
   const signupMock = vi.fn();
   return { signup: signupMock };
@@ -29,7 +36,33 @@ async function completeSignupForm() {
   const submitButtonEl = screen.getByRole("submit-button");
 
   await user.type(emailInputEl, "test@email.com");
-  await user.type(passwordInputEl, "1234");
+  await user.type(passwordInputEl, "Password1234"); // CHAR COMMENT: Changed this so it's clear we're trying to do a successful login, even if it's not being sent to BE
+  await user.click(submitButtonEl);
+}
+
+// CHAR COMMENT: Creating functions for invalid pw and email sign ups
+async function completeInvalidPwSignupForm() {
+  const user = userEvent.setup();
+
+  const emailInputEl = screen.getByLabelText("Email:");
+  const passwordInputEl = screen.getByLabelText("Password:");
+  const submitButtonEl = screen.getByRole("submit-button");
+
+  await user.type(emailInputEl, "test@email.com");
+  await user.type(passwordInputEl, "1234"); 
+  await user.click(submitButtonEl);
+}
+
+// CHAR COMMENT: Creating functions for invalid pw and email sign ups
+async function completeInvalidEmailSignupForm() {
+  const user = userEvent.setup();
+
+  const emailInputEl = screen.getByLabelText("Email:");
+  const passwordInputEl = screen.getByLabelText("Password:");
+  const submitButtonEl = screen.getByRole("submit-button");
+
+  await user.type(emailInputEl, "testemail.com");
+  await user.type(passwordInputEl, "Password1234"); 
   await user.click(submitButtonEl);
 }
 
@@ -43,7 +76,7 @@ describe("Signup Page", () => {
 
     await completeSignupForm();
 
-    expect(signup).toHaveBeenCalledWith("test@email.com", "1234");
+    expect(signup).toHaveBeenCalledWith("test@email.com", "Password1234");
   });
 
   test("navigates to /login on successful signup", async () => {
@@ -67,3 +100,58 @@ describe("Signup Page", () => {
     expect(navigateMock).toHaveBeenCalledWith("/signup");
   });
 });
+
+
+//CHAR COMMENT: Tests for when signup fails
+describe("Signup Page fails", () => {
+  beforeEach(() => {
+    vi.resetAllMocks();
+  });
+  test("navigates to /signup on unsuccessful signup", async () => {
+    render(<SignupPage />);
+
+    signup.mockRejectedValue(
+      new Error("Error signing up")
+    );
+
+    const navigateMock = useNavigate();
+
+    await completeInvalidPwSignupForm();
+
+    expect(navigateMock).toHaveBeenCalledWith("/signup");
+  });
+  test("displays an error msg for an invalid password", async () => {
+    render(<SignupPage />);
+
+    signup.mockRejectedValue(
+      new Error("Password must be at least 8 characters long")
+    );
+
+    await completeInvalidPwSignupForm();
+
+    expect(screen.getByText("Password must be at least 8 characters long")).toBeInTheDocument();
+  });
+  test("displays an error msg for an invalid email", async () => {
+    render(<SignupPage />);
+
+    signup.mockRejectedValue(
+      new Error("Please enter a valid email address")
+    );
+
+    await completeInvalidEmailSignupForm();
+
+    expect(screen.getByText("Please enter a valid email address")).toBeInTheDocument();
+  });
+  test("displays an error msg for duplicate", async () => {
+    render(<SignupPage />);
+
+    signup.mockRejectedValue(
+      new Error("Email address already exists")
+    );
+
+    await completeSignupForm();
+    await completeSignupForm();
+
+    expect(screen.getByText("Email address already exists")).toBeInTheDocument();
+  });
+})

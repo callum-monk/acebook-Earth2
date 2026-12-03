@@ -27,7 +27,7 @@ describe("/posts", () => {
   beforeAll(async () => {
     const user = new User({
       email: "post-test@test.com",
-      password: "12345678",
+      password: "Password1234",
     });
     await user.save();
     await Post.deleteMany({});
