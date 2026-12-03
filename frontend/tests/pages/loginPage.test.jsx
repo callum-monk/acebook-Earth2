@@ -6,6 +6,7 @@ import { useNavigate, useOutletContext } from "react-router";
 import { login } from "../../src/services/authentication";
 
 import { LoginPage } from "../../src/pages/Login/LoginPage";
+import "@testing-library/jest-dom/vitest";
 
 // Mocking React Router's useNavigate function
 vi.mock("react-router", () => {
@@ -70,5 +71,25 @@ describe("Login Page", () => {
 		await completeLoginForm();
 
 		expect(navigateMock).toHaveBeenCalledWith("/login");
+	});
+	test("error msg displayed when incorrect pw entered", async () => {
+		render(<LoginPage />);
+
+		login.mockRejectedValue(
+			new Error("Password incorrect")
+		);
+		await completeLoginForm();
+
+		expect(screen.getByText("Password incorrect")).toBeInTheDocument();
+	});
+	test("error msg displayed when incorrect email entered", async () => {
+		render(<LoginPage />);
+
+		login.mockRejectedValue(
+			new Error("User not found")
+		);
+		await completeLoginForm();
+
+		expect(screen.getByText("User not found")).toBeInTheDocument();
 	});
 });

@@ -8,6 +8,7 @@ export function LoginPage() {
 	const [password, setPassword] = useState("");
 	const navigate = useNavigate();
 	const { setIsLoggedIn } = useOutletContext();
+	const [errorMessage, setErrorMessage] = useState("");
 
 	async function handleSubmit(event) {
 		event.preventDefault();
@@ -18,6 +19,7 @@ export function LoginPage() {
 			navigate("/posts");
 		} catch (err) {
 			console.error(err);
+			setErrorMessage(err.message);
 			navigate("/login");
 		}
 	}
@@ -54,6 +56,7 @@ export function LoginPage() {
 					type="submit"
 					value="Submit"
 				/>
+				{errorMessage && <p className="errorMessage">{errorMessage}</p>}
 			</form>
 		</>
 	);

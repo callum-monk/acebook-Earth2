@@ -49,7 +49,7 @@ describe("authentication service", () => {
       const testEmail = "test@testEmail.com";
       const testPassword = "Password1234";
 
-      fetch.mockResponseOnce(JSON.stringify({ message: "Wrong Password" }), {
+      fetch.mockResponseOnce(JSON.stringify({ errors: ["Wrong Password"] }), {
         status: 403,
       });
 
@@ -63,7 +63,7 @@ describe("authentication service", () => {
       // Check that an error was thrown, and that it has the right message
       expect(error).toBeDefined();
       expect(error.message).toEqual(
-        "Received status 403 when logging in. Expected 201"
+        "Wrong Password"
       );
     });
   });
