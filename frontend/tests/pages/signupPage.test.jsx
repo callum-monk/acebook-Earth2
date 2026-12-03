@@ -142,4 +142,16 @@ describe("Signup Page fails", () => {
 
     expect(screen.getByText("Please enter a valid email address")).toBeInTheDocument();
   });
+  test("displays an error msg for duplicate", async () => {
+    render(<SignupPage />);
+
+    signup.mockRejectedValue(
+      new Error("Email address already exists")
+    );
+
+    await completeSignupForm();
+    await completeSignupForm();
+
+    expect(screen.getByText("Email address already exists")).toBeInTheDocument();
+  });
 })
