@@ -1,5 +1,6 @@
 require("../mongodb_helper");
 const User = require("../../models/user");
+const bcrypt = require("bcrypt");
 
 describe("User model", () => {
   beforeEach(async () => {
@@ -36,7 +37,9 @@ describe("User model", () => {
     await user.save();
     const users = await User.find();
 
+    const isPasswordCorrect = await bcrypt.compare("Password1234", users[0].password);
+    
     expect(users[0].email).toEqual("someone@example.com");
-    expect(users[0].password).toEqual("Password1234");
+    expect(isPasswordCorrect).toBe(true);
   });
 });
