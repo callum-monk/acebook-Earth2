@@ -64,3 +64,80 @@ describe("/users", () => {
     });
   });
 });
+
+
+// Added test: When invalid pw entered, response code is 400 + user is not created
+
+describe("POST, when password has invalid validation", () => {
+    test("response code is 400", async () => {
+      const response = await request(app)
+        .post("/users")
+        .send({ email: "poppy@email.com", password: "password1234" });
+
+      expect(response.statusCode).toBe(400);
+    });
+    test("does not create a user", async () => {
+      await request(app).post("/users").send({ email: "skye@email.com", password: "password1234" });
+
+      const users = await User.find();
+      expect(users.length).toEqual(0);
+    });
+  });
+
+  // Added test: When too short valid pw entered, response code is 400 + user is not created
+
+describe("POST, when password has invalid validation too short", () => {
+    test("response code is 400", async () => {
+      const response = await request(app)
+        .post("/users")
+        .send({ email: "poppy@email.com", password: "Passwo9" });
+
+      expect(response.statusCode).toBe(400);
+    });
+    test("does not create a user", async () => {
+      await request(app).post("/users").send({ email: "skye@email.com", password: "Passwo9" });
+
+      const users = await User.find();
+      expect(users.length).toEqual(0);
+    });
+  });
+
+// Add test: When invalid email given, response code is 400 + user is not created
+
+describe("POST, when email has invalid validation", () => {
+  test("response code is 400", async () => {
+    const response = await request(app)
+      .post("/users")
+      .send({ email: "poppyemail.com", password: "Password1234" });
+
+    expect(response.statusCode).toBe(400);
+  });
+
+  test("does not create a user", async () => {
+    await request(app).post("/users").send({ email: "poppyemail.com",  password: "Password1234" });
+
+    const users = await User.find();
+    expect(users.length).toEqual(0);
+  });
+});
+
+// Add test: When duplicate email given, response code is 409 + user is not created
+describe("POST, when duplicate emails are set", () => {
+  test("response code is 409", async () => {
+    await request(app)
+      .post("/users")
+      .send({ email: "poppy@email.com", password: "Password1234" });
+    const response = await request(app)
+      .post("/users")
+      .send({ email: "poppy@email.com", password: "Password1234" });
+
+    expect(response.statusCode).toBe(409);
+  });
+
+  test("does not create a user", async () => {
+    await request(app).post("/users").send({ email: "poppy@email.com",  password: "Password1234" });
+    await request(app).post("/users").send({ email: "poppy@email.com",  password: "Password1234" });
+    const users = await User.find();
+    expect(users.length).toEqual(1);
+  });
+});
