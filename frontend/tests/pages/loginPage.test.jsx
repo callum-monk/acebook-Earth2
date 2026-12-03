@@ -10,8 +10,12 @@ import { LoginPage } from "../../src/pages/Login/LoginPage";
 // Mocking React Router's useNavigate function
 vi.mock("react-router", () => {
   const navigateMock = vi.fn();
+  const setIsLoggedInMock = vi.fn();
   const useNavigateMock = () => navigateMock; // Create a mock function for useNavigate
-  return { useNavigate: useNavigateMock };
+  return { 
+    useNavigate: useNavigateMock,
+    useOutletContext: () => ({setIsLoggedIn: setIsLoggedInMock})
+   };
 });
 
 // Mocking the login service
