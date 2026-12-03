@@ -41,4 +41,28 @@ describe("Feed Page", () => {
     const navigateMock = useNavigate();
     expect(navigateMock).toHaveBeenCalledWith("/login");
   });
+
+  test("It displays posts with the newest at the top", async ()=> {
+    window.localStorage.setItem("token", "testToken");
+
+    const mockPosts = [
+      {_id: "3", message: "Newest post"},
+      {_id: "2", message: "Middle post"},
+      {_id: "1", message: "Oldest post"},
+    ];
+
+    getPosts.mockResolvedValue({
+      posts: mockPosts,
+      token: "newToken"
+    });
+
+    render(<FeedPage/>);
+
+    const posts = await screen.findAllByRole("article");
+
+    expect(posts.length).toEqual(3);
+    expect(posts[0].textContent).toEqual("Newest post");
+    expect(posts[1].textContent).toEqual("Middle post");
+    expect(posts[2].textContent).toEqual("Oldest post");
+  })
 });
