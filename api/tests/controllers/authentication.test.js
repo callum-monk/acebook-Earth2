@@ -6,6 +6,7 @@ const User = require("../../models/user");
 describe("/tokens", () => {
   beforeAll(async () => {
     const user = new User({
+      username: "testUser",
       email: "auth-test@test.com",
       password: "Password1234",
     });
