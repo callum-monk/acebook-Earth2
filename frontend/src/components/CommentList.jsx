@@ -14,18 +14,19 @@ function CommentList(props) {
             navigate("/login");
             return;
         }
-        getComments(props.post._id, token)
+        getComments(props.post_id, token)
         .then((data) => {
-        localStorage.setItem("token", data.token);
-        setComments(data.comment);
-    })
-    .catch((err) => {
-        console.error(err);
-        navigate("/login");
-    });
-};
+            console.log(data)
+            localStorage.setItem("token", data.token);
+            setComments(data.comment);
+        })
+        .catch((err) => {
+            console.error(err);
+            // navigate("/login");
+        });
+    };
     fetchComments();
-}, [props.post._id, navigate])
+}, [props.post_id, navigate])
 
 return (
     <div className="comment-list">
