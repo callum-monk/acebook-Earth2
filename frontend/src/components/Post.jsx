@@ -1,5 +1,4 @@
-// import LikePostButton from "./LikePostButton";
-import LikePostButton from "./LikePostbutton";
+import LikePostButton from "./LikePostButton";
 
 function Post(props) {
 	return (
