@@ -2,13 +2,21 @@ const mongoose = require("mongoose");
 
 // A Schema defines the "shape" of entries in a collection. This is similar to
 // defining the columns of an SQL Database.
-const PostSchema = new mongoose.Schema({
-  message: {
-    type: String,
-    required: true,
-    trim: true,
-  },
-}, {timestamps: true});
+const PostSchema = new mongoose.Schema(
+	{
+		message: {
+			type: String,
+			required: true,
+			trim: true,
+		},
+		likes: {
+      // ObjectId is the type of ID MongoDB gives each user and we make that into a list
+			type: [mongoose.Schema.Types.ObjectId],
+			default: [],
+		},
+	},
+	{ timestamps: true },
+);
 
 // We use the Schema to create the Post model. Models are classes which we can
 // use to construct entries in our Database.

@@ -41,7 +41,7 @@ useEffect(()=> {
         />
       <div className="feed" role="feed">
         {posts.map((post) => (
-          <Post post={post} key={post._id} />
+          <Post post={post} onLiked={fetchPosts} key={post._id} />
         ))}
       </div>
     </>
