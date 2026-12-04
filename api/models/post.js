@@ -8,6 +8,11 @@ const PostSchema = new mongoose.Schema({
     required: true,
     trim: true,
   },
+  user: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User",
+    required: true,
+  }
 }, {timestamps: true});
 
 // We use the Schema to create the Post model. Models are classes which we can
