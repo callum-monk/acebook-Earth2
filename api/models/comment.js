@@ -18,6 +18,6 @@ const CommentSchema = new mongoose.SchemaType({
   },
 });
 
-const Comment = mongoose.model("Comment", PostSchema);
+const Comment = mongoose.model("Comment", CommentSchema);
 
 module.exports = Comment;
