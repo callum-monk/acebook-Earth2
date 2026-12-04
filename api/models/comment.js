@@ -1,10 +1,10 @@
 const mongoose = require("mongoose");
 
-const CommentScheme = new mongoose.SchemaType({
+const CommentSchema = new mongoose.SchemaType({
 
 })
 
 
-const Comment = mongoose.model("Comment", PostSchema);
+const Comment = mongoose.model("Comment", CommentSchema);
 
 module.exports = Comment;
