@@ -28,8 +28,9 @@ export async function login(email, password) {
 	}
 }
 
-export async function signup(email, password) {
+export async function signup(username, email, password) {
 	const payload = {
+		username: username,
 		email: email,
 		password: password,
 	};
