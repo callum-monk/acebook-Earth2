@@ -4,6 +4,7 @@ import { useNavigate } from "react-router";
 import { signup } from "../../services/authentication";
 
 export function SignupPage() {
+	const [username, setUsername] = useState("");
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
 	const [errorMessage, setErrorMessage] = useState("");
@@ -13,13 +14,17 @@ export function SignupPage() {
 		event.preventDefault();
 		setErrorMessage("");
 		try {
-			await signup(email, password);
+			await signup(username, email, password);
 			navigate("/login");
 		} catch (err) {
 			console.error(err);
 			setErrorMessage(err.message);
 			navigate("/signup");
 		}
+	}
+
+	function handleUsernameChange(event) {
+		setUsername(event.target.value);
 	}
 
 	function handleEmailChange(event) {
@@ -34,6 +39,13 @@ export function SignupPage() {
 		<>
 			<h2>Signup</h2>
 			<form onSubmit={handleSubmit}>
+				<label htmlFor="username">Username:</label>
+				<input
+					id="username"
+					type="text"
+					value={username}
+					onChange={handleUsernameChange}
+				/>
 				<label htmlFor="email">Email:</label>
 				<input
 					id="email"
