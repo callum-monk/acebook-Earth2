@@ -26,6 +26,7 @@ let token;
 describe("/posts", () => {
   beforeAll(async () => {
     const user = new User({
+      username: "testUser",
       email: "post-test@test.com",
       password: "Password1234",
     });

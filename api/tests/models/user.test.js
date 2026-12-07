@@ -9,6 +9,7 @@ describe("User model", () => {
 
   it("has an email address", () => {
     const user = new User({
+      username: "blueRabbit",
       email: "someone@example.com",
       password: "Password1234",
     });
@@ -17,6 +18,7 @@ describe("User model", () => {
 
   it("has a password", () => {
     const user = new User({
+      username: "blueRabbit",
       email: "someone@example.com",
       password: "Password1234",
     });
@@ -30,6 +32,7 @@ describe("User model", () => {
 
   it("can save a user", async () => {
     const user = new User({
+      username: "blueRabbit",
       email: "someone@example.com",
       password: "Password1234",
     });

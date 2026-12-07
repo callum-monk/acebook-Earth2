@@ -31,10 +31,12 @@ vi.mock("../../src/services/authentication", () => {
 async function completeSignupForm() {
 	const user = userEvent.setup();
 
+	const usernameInputEl = screen.getByLabelText("Username:");
 	const emailInputEl = screen.getByLabelText("Email:");
 	const passwordInputEl = screen.getByLabelText("Password:");
 	const submitButtonEl = screen.getByRole("submit-button");
 
+	await user.type(usernameInputEl, "blueRabbit");
 	await user.type(emailInputEl, "test@email.com");
 	await user.type(passwordInputEl, "Password1234"); // CHAR COMMENT: Changed this so it's clear we're trying to do a successful login, even if it's not being sent to BE
 	await user.click(submitButtonEl);
@@ -43,11 +45,13 @@ async function completeSignupForm() {
 // CHAR COMMENT: Creating functions for invalid pw and email sign ups
 async function completeInvalidPwSignupForm() {
 	const user = userEvent.setup();
-
+	
+	const usernameInputEl = screen.getByLabelText("Username:");
 	const emailInputEl = screen.getByLabelText("Email:");
 	const passwordInputEl = screen.getByLabelText("Password:");
 	const submitButtonEl = screen.getByRole("submit-button");
 
+	await user.type(usernameInputEl, "blueRabbit");
 	await user.type(emailInputEl, "test@email.com");
 	await user.type(passwordInputEl, "1234");
 	await user.click(submitButtonEl);
@@ -57,10 +61,12 @@ async function completeInvalidPwSignupForm() {
 async function completeInvalidEmailSignupForm() {
 	const user = userEvent.setup();
 
+	const usernameInputEl = screen.getByLabelText("Username:");
 	const emailInputEl = screen.getByLabelText("Email:");
 	const passwordInputEl = screen.getByLabelText("Password:");
 	const submitButtonEl = screen.getByRole("submit-button");
 
+	await user.type(usernameInputEl, "blueRabbit");
 	await user.type(emailInputEl, "testemail.com");
 	await user.type(passwordInputEl, "Password1234");
 	await user.click(submitButtonEl);
@@ -76,7 +82,7 @@ describe("Signup Page", () => {
 
 		await completeSignupForm();
 
-		expect(signup).toHaveBeenCalledWith("test@email.com", "Password1234");
+		expect(signup).toHaveBeenCalledWith("blueRabbit", "test@email.com", "Password1234");
 	});
 
 	test("navigates to /login on successful signup", async () => {

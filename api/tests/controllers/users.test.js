@@ -14,7 +14,7 @@ describe("/users", () => {
     test("the response code is 201", async () => {
       const response = await request(app)
         .post("/users")
-        .send({ email: "poppy@email.com", password: "Password1234" });
+        .send({ username: "blueRabbit", email: "poppy@email.com", password: "Password1234" });
 
       expect(response.statusCode).toBe(201);
     });
@@ -22,7 +22,7 @@ describe("/users", () => {
     test("a user is created", async () => {
       await request(app)
         .post("/users")
-        .send({ email: "scarconstt@email.com", password: "Password1234" });
+        .send({ username: "blueRabbit", email: "scarconstt@email.com", password: "Password1234" });
 
       const users = await User.find();
       const newUser = users[users.length - 1];
@@ -126,17 +126,17 @@ describe("POST, when duplicate emails are set", () => {
   test("response code is 409", async () => {
     await request(app)
       .post("/users")
-      .send({ email: "poppy@email.com", password: "Password1234" });
+      .send({ username: "blueRabbit", email: "poppy@email.com", password: "Password1234" });
     const response = await request(app)
       .post("/users")
-      .send({ email: "poppy@email.com", password: "Password1234" });
+      .send({ username: "blueRabbit", email: "poppy@email.com", password: "Password1234" });
 
     expect(response.statusCode).toBe(409);
   });
 
   test("does not create a user", async () => {
-    await request(app).post("/users").send({ email: "poppy@email.com",  password: "Password1234" });
-    await request(app).post("/users").send({ email: "poppy@email.com",  password: "Password1234" });
+    await request(app).post("/users").send({ username: "blueRabbit", email: "poppy@email.com",  password: "Password1234" });
+    await request(app).post("/users").send({ username: "blueRabbit", email: "poppy@email.com",  password: "Password1234" });
     const users = await User.find();
     expect(users.length).toEqual(1);
   });
