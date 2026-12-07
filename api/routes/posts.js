@@ -8,5 +8,6 @@ router.get("/", PostsController.getAllPosts);
 router.post("/", PostsController.createPost);
 
 router.get("/:postId/comments", CommentsController.getComments);
+router.post("/:postId/comments", CommentsController.createComment);
 
 module.exports = router;
