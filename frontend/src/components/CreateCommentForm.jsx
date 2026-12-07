@@ -7,7 +7,7 @@ export function CreateCommentForm({ token, post_id, onCommentCreated }) {
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (message.trim() === "") {
-      setError("Please enter a message!");
+      setError("Please enter a comment!");
       return;
     }
     setError("");
@@ -26,12 +26,12 @@ export function CreateCommentForm({ token, post_id, onCommentCreated }) {
   
   return (
     <form onSubmit={handleSubmit}>
-        <label htmlFor="message">Post a comment</label>
-        <textarea id="message"
+        <label htmlFor="comment-message">Post a comment</label>
+        <textarea id="comment-message"
         value={message}
         onChange={(event) => setMessage(event.target.value)}/>
         {error && <p>{error}</p>}
-        <button type="submit">Post</button>
+        <button type="submit">Post Comment</button>
     </form>
   )
 }
