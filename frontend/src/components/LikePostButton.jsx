@@ -40,7 +40,7 @@ const LikePostButton = (props) => {
 	return (
 		<div>
 			<button onClick={handleSubmit}>
-				{props.likedByMe ? " 👎 Unlike" : "👍 Like"}
+				{props.likedByMe ? "👎 Unlike" : "👍 Like"}
 			</button>
 		</div>
 	);
