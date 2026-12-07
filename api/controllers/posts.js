@@ -4,9 +4,13 @@ const { generateToken } = require("../lib/token");
 const { isObjectIdOrHexString } = require("mongoose");
 
 async function getAllPosts(req, res) {
-  const posts = await Post.find().populate("user", "username").sort({createdAt: -1, _id: -1});
-  const token = generateToken(req.user_id);
-  res.status(200).json({ posts: posts, token: token });
+	const posts = await Post.find().populate("user", "username").sort({createdAt: -1, _id: -1});
+	const token = generateToken(req.user_id);
+	// For LIKE?UNLIKE - make sure the posts output the uderID as well
+	// This will be so we can check if the post has been liked by the current user
+	const userId = req.user_id;
+	// Add the userID in the response as well
+	res.status(200).json({ posts: posts, token: token, userId: userId });
 }
 
 async function createPost(req, res) {
@@ -55,11 +59,35 @@ async function likePost(req, res) {
 	return res.status(200).json({ message: "Like recorded", token: newToken });
 }
 
+async function unlikePost(req, res) {
+	// Similar to the likePosts function, with 1 difference and massage changea
+	const postId = req.params.id;
+	const userId = req.user_id;
+
+	if (!isObjectIdOrHexString(postId)) {
+		return res.status(400).json({ message: "Invalid post ID" });
+	}
+
+	const unlike = await Post.findByIdAndUpdate(postId, {
+		// ONLY DIFFERENCE - $pull: remove this userId from the post's likes array.
+		$pull: { likes: userId },
+	});
+
+	if (unlike === null) {
+		return res.status(404).json({ message: "Post not found" });
+	}
+
+	const newToken = generateToken(userId);
+
+	return res.status(200).json({ message: "Post unliked", token: newToken });
+}
+
 const PostsController = {
 	getAllPosts: getAllPosts,
 	createPost: createPost,
 	// 4. Added likePost here to be exported from the controller
 	likePost: likePost,
+	unlikePost: unlikePost,
 };
 
 module.exports = PostsController;

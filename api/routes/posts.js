@@ -5,7 +5,9 @@ const PostsController = require("../controllers/posts");
 
 router.get("/", PostsController.getAllPosts);
 router.post("/", PostsController.createPost);
-// 5. This router is mounted under /posts, so POST /posts/:id/likes goes to likePost.
+//This router is mounted under /posts, so POST /posts/:id/likes goes to likePost.
 router.post("/:id/likes", PostsController.likePost);
+// Route for unliking post via the delete request - found in services/posts.js in the FE
+router.delete("/:id/likes", PostsController.unlikePost);
 
 module.exports = router;

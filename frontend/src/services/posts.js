@@ -46,3 +46,17 @@ export async function likePost(postId, token) {
 	}
 	return response.json();
 }
+
+export async function unlikePost(postId, token) {
+	const response = await fetch(`${BACKEND_URL}/posts/${postId}/likes`, {
+		method: "DELETE",
+		headers: {
+			Authorization: `Bearer ${token}`,
+		},
+		// No body because URL (postID) and the header (token), already give us what we need for the likes
+	});
+	if (!response.ok) {
+		throw new Error("Unable to unlike post");
+	}
+	return response.json();
+}
