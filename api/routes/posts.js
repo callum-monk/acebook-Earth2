@@ -12,5 +12,6 @@ router.post("/:id/likes", PostsController.likePost);
 router.delete("/:id/likes", PostsController.unlikePost);
 
 router.get("/:postId/comments", CommentsController.getComments);
+router.post("/:postId/comments", CommentsController.createComment);
 
 module.exports = router;
