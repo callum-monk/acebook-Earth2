@@ -1,13 +1,17 @@
 const request = require("supertest");
 const JWT = require("jsonwebtoken");
+import mongoose from "mongoose";
 
 const app = require("../../app");
 const Post = require("../../models/post");
 const User = require("../../models/user");
+import { vi, beforeEach } from "vitest";
 
 require("../mongodb_helper");
 
 const secret = process.env.JWT_SECRET;
+
+let token;
 
 function createToken(userId) {
   return JWT.sign(
@@ -22,23 +26,26 @@ function createToken(userId) {
   );
 }
 
-let token;
+let user;
+
 describe("/posts", () => {
-  beforeAll(async () => {
-    const user = new User({
+  beforeEach(async () => {
+    user = new User({
       username: "testUser",
       email: "post-test@test.com",
       password: "Password1234",
     });
     await user.save();
-    await Post.deleteMany({});
     token = createToken(user.id);
+    await Post.deleteMany({});
   });
 
   afterEach(async () => {
     await User.deleteMany({});
     await Post.deleteMany({});
   });
+
+  // let token;
 
   describe("POST, when a valid token is present", () => {
     test("responds with a 201", async () => {
@@ -211,3 +218,17 @@ describe("/posts", () => {
     });
   });
 });
+
+// Post editing feature tests
+
+  describe("POST edits, when a valid token is present", () => {
+    test("edits a post and responds with a 200", async () => {
+      const post = new Post({ message: "howdy!", user: user.id });
+      await post.save();
+      const response = await request(app)
+        .post(`/posts/${post._id}/edit`)
+        .set("Authorization", `Bearer ${token}`)
+        .send({ message: "Hello World!" });
+      expect(response.status).toEqual(200);
+    });
+  });
