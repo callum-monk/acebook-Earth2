@@ -2,7 +2,6 @@ const Post = require("../models/post");
 const { generateToken } = require("../lib/token");
 // 1. Use Mongoose's ID checker to catch a bad post ID before querying MongoDB.
 const { isObjectIdOrHexString } = require("mongoose");
-const { useId } = require("react");
 
 async function getAllPosts(req, res) {
 	const posts = await Post.find()
