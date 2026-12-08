@@ -172,10 +172,16 @@ describe("Create Post Form", () => {
         });
 
         getPosts.mockResolvedValueOnce({
-            posts: [
-            { _id: "12345", message: "Hello everyone!" }
-            ],
-            token: "finalToken"
+            posts: [{
+                _id: "12345",
+                message: "Hello everyone!",
+                user: { _id: "u1", username: "testUser" },
+                likes: [],
+                createdAt: "2026-01-01T12:00:00.000Z",
+                updatedAt: "2026-01-01T12:00:00.000Z",
+            }],
+            token: "finalToken",
+            userId: "u1"
         });
 
         render(<FeedPage />);
