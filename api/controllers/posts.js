@@ -2,6 +2,7 @@ const Post = require("../models/post");
 const { generateToken } = require("../lib/token");
 // 1. Use Mongoose's ID checker to catch a bad post ID before querying MongoDB.
 const { isObjectIdOrHexString } = require("mongoose");
+const notifyPostsUpdated = require("../utils/notifyPostsUpdated");
 
 async function getAllPosts(req, res) {
 	const posts = await Post.find().populate("user", "username").sort({createdAt: -1, _id: -1});
@@ -20,10 +21,7 @@ async function createPost(req, res) {
   });
   await post.save();
 
-  	// use socket.io to notify all connected users that posts have changed
-	const io = req.app.get("io");
-  	io.emit("postsUpdated");
-	// console.log("postsUpdated event emitted");
+  	notifyPostsUpdated(req);
 
 	const newToken = generateToken(req.user_id);
 	res.status(201).json({ message: "Post created", token: newToken });
@@ -58,9 +56,7 @@ async function likePost(req, res) {
 	}
 
 	// notifyt all connected clients of the update
-	const io = req.app.get("io");
-	io.emit("postsUpdated");
-	console.log("postsUpdated event emitted - like");
+	notifyPostsUpdated(req);
 
 	// refresh the token, the same way createPost does for the logged-in user
 	const newToken = generateToken(userId);
@@ -88,9 +84,7 @@ async function unlikePost(req, res) {
 	}
 
 	// notifyt all connected clients of the update	
-	const io = req.app.get("io");
-	io.emit("postsUpdated");
-	console.log("postsUpdated event emitted - unlike");
+	notifyPostsUpdated(req);
 
 	const newToken = generateToken(userId);
 
