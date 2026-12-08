@@ -4,10 +4,13 @@ const JWT = require("jsonwebtoken");
 const app = require("../../app");
 const Post = require("../../models/post");
 const User = require("../../models/user");
+import { vi, beforeEach } from "vitest";
 
 require("../mongodb_helper");
 
 const secret = process.env.JWT_SECRET;
+
+vi.mock("../../utils/notifyPostsUpdated", () => ( vi.fn()));
 
 function createToken(userId) {
   return JWT.sign(
@@ -24,12 +27,16 @@ function createToken(userId) {
 
 let token;
 describe("/posts", () => {
-  beforeAll(async () => {
-    const user = new User({
+  let user;
+  
+  beforeEach(async () => {
+    
+    user = new User({
       username: "testUser",
       email: "post-test@test.com",
       password: "Password1234",
     });
+    
     await user.save();
     await Post.deleteMany({});
     token = createToken(user.id);
@@ -105,8 +112,8 @@ describe("/posts", () => {
 
   describe("GET, when token is present", () => {
     test("the response code is 200", async () => {
-      const post1 = new Post({ message: "I love all my children equally" });
-      const post2 = new Post({ message: "I've never cared for GOB" });
+      const post1 = new Post({ message: "I love all my children equally", user: user._id });
+      const post2 = new Post({ message: "I've never cared for GOB", user: user._id });
       await post1.save();
       await post2.save();
 
@@ -118,8 +125,8 @@ describe("/posts", () => {
     });
 
     test("returns every post in the collection", async () => {
-      const post1 = new Post({ message: "howdy!" });
-      const post2 = new Post({ message: "hola!" });
+      const post1 = new Post({ message: "howdy!", user: user._id });
+      const post2 = new Post({ message: "hola!", user: user._id });
       await post1.save();
       await post2.save();
 
@@ -136,8 +143,8 @@ describe("/posts", () => {
     });
 
     test("returns a new token", async () => {
-      const post1 = new Post({ message: "First Post!" });
-      const post2 = new Post({ message: "Second Post!" });
+      const post1 = new Post({ message: "First Post!", user: user._id });
+      const post2 = new Post({ message: "Second Post!", user: user._id });
       await post1.save();
       await post2.save();
 
@@ -154,10 +161,10 @@ describe("/posts", () => {
     });
 
     test("returns post with newest at the top", async () => {
-      const post1 = new Post({message: "This is the first post!", createdAt: new Date("2026-12-01T09:00:00Z")
+      const post1 = new Post({message: "This is the first post!", user: user._id, createdAt: new Date("2026-12-01T09:00:00Z")
       });
       
-      const post2 = new Post({message: "This is the second post!", createdAt: new Date("2026-12-03T09:00:00Z")
+      const post2 = new Post({message: "This is the second post!", user: user._id, createdAt: new Date("2026-12-03T09:00:00Z")
       });
 
       await post1.save();
@@ -178,8 +185,8 @@ describe("/posts", () => {
 
   describe("GET, when token is missing", () => {
     test("the response code is 401", async () => {
-      const post1 = new Post({ message: "howdy!" });
-      const post2 = new Post({ message: "hola!" });
+      const post1 = new Post({ message: "howdy!",user: user._id });
+      const post2 = new Post({ message: "hola!", user: user._id });
       await post1.save();
       await post2.save();
 
@@ -189,8 +196,8 @@ describe("/posts", () => {
     });
 
     test("returns no posts", async () => {
-      const post1 = new Post({ message: "howdy!" });
-      const post2 = new Post({ message: "hola!" });
+      const post1 = new Post({ message: "howdy!", user: user._id });
+      const post2 = new Post({ message: "hola!", user: user._id });
       await post1.save();
       await post2.save();
 
@@ -200,8 +207,8 @@ describe("/posts", () => {
     });
 
     test("does not return a new token", async () => {
-      const post1 = new Post({ message: "howdy!" });
-      const post2 = new Post({ message: "hola!" });
+      const post1 = new Post({ message: "howdy!", user: user._id });
+      const post2 = new Post({ message: "hola!", user: user._id });
       await post1.save();
       await post2.save();
 

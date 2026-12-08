@@ -14,12 +14,28 @@ vi.mock("../../src/services/posts", () => ({
 	createPost: vi.fn(),
 }));
 
+// Give each post an empty comments list without calling the real API
+vi.mock("../../src/services/comments", () => ({
+	getComments: async () => ({ comment: [], token: "test-token" }),
+	createComment: vi.fn(),
+}));
+
+// Keep the socket from connecting and triggering extra feed requests
+vi.mock("../../src/services/socket", () => ({
+	socket: {
+		on: vi.fn(),
+		off: vi.fn(),
+		connect: vi.fn(),
+		disconnect: vi.fn(),
+	},
+}));
+
 const authorId = "current-user";
 
 const post = {
 	_id: "123",
 	message: "A post for testing deletion",
-	updatedAt: "2026-12-08T12:00:00Z",
+	createdAt: "2026-12-08T12:00:00Z",
 	likes: [],
 	user: { _id: authorId, username: "test-author" },
 };
@@ -45,14 +61,22 @@ afterEach(() => {
 });
 
 test("only the author sees the Delete Post button", () => {
-	const { rerender } = render(<Post post={post} userId={authorId} />);
+	const { rerender } = render(
+		<MemoryRouter>
+			<Post post={post} userId={authorId} />
+		</MemoryRouter>,
+	);
 
 	expect(
 		screen.getByRole("button", { name: "Delete Post" }),
 	).toBeInTheDocument();
 
 	// Show the same post while viewing it as someone else
-	rerender(<Post post={post} userId="other-user" />);
+	rerender(
+		<MemoryRouter>
+			<Post post={post} userId="other-user" />
+		</MemoryRouter>,
+	);
 
 	expect(
 		screen.queryByRole("button", { name: "Delete Post" }),
@@ -61,7 +85,11 @@ test("only the author sees the Delete Post button", () => {
 
 test("Cancel closes the dialog and keeps the post", async () => {
 	const user = userEvent.setup();
-	render(<Post post={post} userId={authorId} />);
+	render(
+		<MemoryRouter>
+			<Post post={post} userId={authorId} />
+		</MemoryRouter>,
+	);
 
 	await user.click(screen.getByRole("button", { name: "Delete Post" }));
 
