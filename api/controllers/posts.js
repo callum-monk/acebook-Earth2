@@ -24,6 +24,40 @@ async function createPost(req, res) {
 	res.status(201).json({ message: "Post created", token: newToken });
 }
 
+// Function for editing posts
+async function editPost(req, res) {
+	const postId = req.params.id;
+	const newMessage = req.body.message
+	const newToken = generateToken(req.user_id);
+	try{
+		const post = await Post.findById(postId);
+
+		// Returns error if post doesn't exist / postId doesn't match a post
+		if (!post) {
+			return res.status(404).json({message: "Unable to find post"});
+		}
+
+		// Returns error if userId doesn't match the original post's userId
+		if (post.user.toString() !== req.user_id) {
+			return res.status(403).json({message: "Not authorised to edit this post"});
+		}
+
+		// Returns error if newMessage is empty
+		if (!newMessage || !newMessage.trim()) {
+			return res.status(400).json({message: "Message is required"});
+		}
+
+		post.message = newMessage;
+		await post.save();
+
+		res.status(200).json({ message: "Post edited", post: post, token: newToken });
+
+	} catch(err) {
+		console.error(err);
+		res.status(500).json({ message: "Unable to edit post" });
+		}
+}
+
 // 3. Create the function for handling likes
 async function likePost(req, res) {
 	// get the post ID from the URL so we know which post to update.
@@ -88,6 +122,8 @@ const PostsController = {
 	// 4. Added likePost here to be exported from the controller
 	likePost: likePost,
 	unlikePost: unlikePost,
+
+	editPost: editPost,
 };
 
 module.exports = PostsController;
