@@ -20,6 +20,11 @@ async function createPost(req, res) {
   });
   await post.save();
 
+  	// use socket.io to notify all connected users that posts have changed
+	const io = req.app.get("io");
+  	io.emit("postsUpdated");
+	console.log("postsUpdated event emitted");
+
 	const newToken = generateToken(req.user_id);
 	res.status(201).json({ message: "Post created", token: newToken });
 }

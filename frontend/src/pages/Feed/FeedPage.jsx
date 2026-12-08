@@ -34,10 +34,20 @@ export function FeedPage() {
 	}, [fetchPosts]);
 
 	useEffect(() => {
+		const handlePostsUpdated = () => {
+			console.log("postsUpdated event received")
+		};
+
+		// when the postsUpdated event is received = execute the handlePostsUpdated function
+		socket.on("postsUpdated", handlePostsUpdated);
+
 		socket.connect();
+
 		return () => {
+			// remove the event listener when the user leaves the feedpage
+			socket.off("postsUpdated", handlePostsUpdated);
 			socket.disconnect();
-		}
+		};
 	}, []);
 
 	return (
