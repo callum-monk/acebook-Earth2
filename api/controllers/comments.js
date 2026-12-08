@@ -1,13 +1,23 @@
-const Comment = require("../models/post");
+const Comment = require("../models/comment");
 const { generateToken } = require("../lib/token");
 
 async function getComments(req, res) {
   const comments = await Comment.find({ post: req.params.postId });
   const token = generateToken(req.user_id);
-  res.status(200).json( comments, token )
+  res.status(200).json({ comment: comments, token: token });
 }
 
-async function createComment(req, res) {}
+async function createComment(req, res) {
+  const comment = new Comment({
+    message: req.body.message,
+    post: req.params.postId,
+    commenter: req.user_id,
+  });
+
+  await comment.save();
+  const token = generateToken(req.user_id);
+  res.status(201).json({ comment, token });
+}
 
 const CommentsController = {
   getComments: getComments,

@@ -5,6 +5,8 @@ import EditPostForm from "./EditPostForm";
 
 
 // props: post
+import CommentList from "./CommentList";
+
 function Post(props) {
 	// This is giving true or false if the likes array has the current user ID inside of it, then we pass it as a prop to the likeButton to determine what to display based on this and which text/ functionality the button should have
 	const likedByMe = props.post.likes.includes(props.userId);
@@ -22,7 +24,9 @@ function Post(props) {
 
 
 	return (
+		<>
 		<article key={props.post._id}>
+			<p>{formatDate(props.post.updatedAt)}</p>
 			<p>{props.post.user?.username}</p>
 			{isEditing ? (
 				<EditPostForm
@@ -33,7 +37,8 @@ function Post(props) {
 			) : (
 			<p>{message}</p>
 			)}
-      		<p>{formatDate(props.post.updatedAt)}</p>
+			{/* Changed to created at so datetime doesn't update with every comment or like */}
+      <p>{formatDate(props.post.createdAt)}</p> 
 			<br />
 			<p>Likes: {props.post.likes?.length ?? 0}</p>
 			<LikePostButton
@@ -43,6 +48,8 @@ function Post(props) {
 			/>
 			{isUserAuthor && (<button onClick= {() => {setIsEditing(true)}}>Edit Post</button>)}
 		</article>
+        <CommentList post_id={props.post._id} />
+    </>
 	);
 
 }
