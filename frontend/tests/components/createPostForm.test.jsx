@@ -173,7 +173,7 @@ describe("Create Post Form", () => {
 
         getPosts.mockResolvedValueOnce({
             posts: [
-            { _id: "12345", message: "Hello everyone!", likes: [] }
+            { _id: "12345", message: "Hello everyone!" }
             ],
             token: "finalToken"
         });
