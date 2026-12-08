@@ -9,19 +9,27 @@ function Post(props) {
       timeStyle: "short",
     });
 
+	// I have update this below
 	return (
-		<article key={props.post._id}>
-      <p>{props.post.user?.username}</p>
-			<p>{props.post.message}</p>
-      <p>{formatDate(props.post.updatedAt)}</p>
-			<br />
-			<p>Likes: {props.post.likes?.length ?? 0}</p>
-			<LikePostButton
-				postId={props.post._id}
-				onLiked={props.onLiked}
-				likedByMe={likedByMe}
-			/>
-		</article>
+  	<article className="post-card">
+    	<header className="post-card__header">
+      	<strong>{props.post.user?.username}</strong>
+      	<time dateTime={props.post.updatedAt}>
+        	{formatDate(props.post.updatedAt)}
+      	</time>
+    	</header>
+
+    	<p className="post-card__message">{props.post.message}</p>
+
+    	<footer className="post-card__actions">
+      	<LikePostButton
+        	postId={props.post._id}
+        	onLiked={props.onLiked}
+        	likedByMe={likedByMe}
+      	/>
+      	<span>Likes: {props.post.likes?.length ?? 0}</span>
+    	</footer>
+  	</article>
 	);
 
 }

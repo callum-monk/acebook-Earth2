@@ -2,3 +2,71 @@
 	width: 100%;
 	text-align: center;
 }
+
+/* this is James playing around */
+.feed-page {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 640px;
+	margin: 0 auto;
+	padding: 24px 16px;
+	text-align: left;
+}
+
+.feed-page .feed {
+	display: grid;
+	gap: 16px
+}
+
+.post-card {
+	padding: 16px;
+	border: 1px solid #d8dee6;
+	border-radius: 12px;
+	background: #fff;
+}
+
+.post-card__header,
+.post-card__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+}
+
+.post-card__header time {
+	font-size: 0.875rem;
+	color: #526070;
+}
+
+.post-card__message {
+	margin: 12px 0 16px;
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+}
+
+.post-form {
+	display: grid;
+	gap: 8px;
+	margin-bottom: 24px;
+}
+
+.post-form label {
+	font-weight: 600;
+}
+
+.post-form textarea {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 88px;
+	padding: 10px;
+	font: inherit;
+	resize: vertical;
+	border: 1px solid #a5afbd;
+	border-radius: 8px;
+}
+
+.post-form button {
+	justify-self: end;
+	padding: 8px 16px;
+	font: inherit;
+}

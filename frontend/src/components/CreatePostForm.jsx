@@ -25,7 +25,7 @@ export function CreatePostForm({token, onPostCreated}){
         }
     }
     return(
-        <form onSubmit={handleSubmit}>
+        <form className="post-form" onSubmit={handleSubmit}>
             <label htmlFor="message">Make a Post</label>
             <textarea id="message"
             value={message}

@@ -33,7 +33,7 @@ export function FeedPage() {
 	}, [fetchPosts]);
 
 	return (
-		<>
+		<main className="feed-page">
 			<h2>Posts</h2>
 			<CreatePostForm
 				token={localStorage.getItem("token")}
@@ -44,6 +44,6 @@ export function FeedPage() {
 					<Post post={post} onLiked={fetchPosts} key={post._id} userId={userId} />
 				))}
 			</div>
-		</>
+		</main>
 	);
 }
