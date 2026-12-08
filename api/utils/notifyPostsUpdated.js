@@ -2,6 +2,7 @@
 
 function notifyPostsUpdated(req) {
     const io = req.app.get("io");
+    if (!io) return;
     io.emit("postsUpdated");
     console.log("postsUpdated event emitted");
 };
