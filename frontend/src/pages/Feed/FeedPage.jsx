@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import { CreatePostForm } from "../../components/CreatePostForm";
 import { getPosts } from "../../services/posts";
 import Post from "../../components/Post";
+import { socket } from "../../services/socket";
 
 export function FeedPage() {
 	const [posts, setPosts] = useState([]);
@@ -31,6 +32,13 @@ export function FeedPage() {
 	useEffect(() => {
 		fetchPosts();
 	}, [fetchPosts]);
+
+	useEffect(() => {
+		socket.connect();
+		return () => {
+			socket.disconnect();
+		}
+	}, []);
 
 	return (
 		<>
