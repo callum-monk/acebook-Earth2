@@ -23,7 +23,7 @@ async function createPost(req, res) {
   	// use socket.io to notify all connected users that posts have changed
 	const io = req.app.get("io");
   	io.emit("postsUpdated");
-	console.log("postsUpdated event emitted");
+	// console.log("postsUpdated event emitted");
 
 	const newToken = generateToken(req.user_id);
 	res.status(201).json({ message: "Post created", token: newToken });
@@ -57,6 +57,11 @@ async function likePost(req, res) {
 		return res.status(404).json({ message: "Post not found" });
 	}
 
+	// notifyt all connected clients of the update
+	const io = req.app.get("io");
+	io.emit("postsUpdated");
+	console.log("postsUpdated event emitted - like");
+
 	// refresh the token, the same way createPost does for the logged-in user
 	const newToken = generateToken(userId);
 
@@ -81,6 +86,11 @@ async function unlikePost(req, res) {
 	if (unlike === null) {
 		return res.status(404).json({ message: "Post not found" });
 	}
+
+	// notifyt all connected clients of the update	
+	const io = req.app.get("io");
+	io.emit("postsUpdated");
+	console.log("postsUpdated event emitted - unlike");
 
 	const newToken = generateToken(userId);
 
