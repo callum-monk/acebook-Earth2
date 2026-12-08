@@ -16,7 +16,8 @@ function Post(props) {
 		<article key={props.post._id}>
       <p>{props.post.user?.username}</p>
 			<p>{props.post.message}</p>
-      <p>{formatDate(props.post.updatedAt)}</p>
+			{/* Changed to created at so datetime doesn't update with every comment or like */}
+      <p>{formatDate(props.post.createdAt)}</p> 
 			<br />
 			<p>Likes: {props.post.likes?.length ?? 0}</p>
 			<LikePostButton
