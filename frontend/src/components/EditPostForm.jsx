@@ -5,6 +5,11 @@ import { useState } from "react";
 const EditPostForm = (props) => {
     const [errorMessage, setErrorMessage] = useState("");
 
+    const handleCancel = () => {
+        props.setMessage(props.post.message);
+        props.setIsEditing(false);
+    };
+
     const handleSave = async (event) => {
         event.preventDefault();
         // If message is empty or empty string send error
@@ -30,12 +35,14 @@ const EditPostForm = (props) => {
 
     return (
     <form onSubmit={handleSave}>
+        <label htmlFor="new-message">Edit Post</label>
         <textarea id="new-message"
             value={props.message}
             onChange={(event) => props.setMessage(event.target.value)}
 		/>
         {errorMessage && <p>{ errorMessage }</p>}
-    <button type="submit">Save changes</button>    
+    <button type="submit">Save changes</button>
+    <button type="button" onClick={handleCancel}>Cancel</button>   
     </form>
 );
 }    

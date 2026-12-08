@@ -30,6 +30,7 @@ function Post(props) {
 			<p>{props.post.user?.username}</p>
 			{isEditing ? (
 				<EditPostForm
+					post={props.post}
 					postId={props.post._id}
 					message={message}
 					setMessage={setMessage}
