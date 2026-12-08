@@ -157,7 +157,7 @@ describe("Create comment form", () => {
     localStorage.setItem("token", "testToken");
 
     getPosts.mockResolvedValue({
-      posts: [{ _id: "12345", message: "Hello everyone!" }],
+      posts: [{ _id: "12345", message: "Hello everyone!", likes: [] }],
       token: "newToken",
     });
 
@@ -178,7 +178,7 @@ describe("Create comment form", () => {
     localStorage.setItem("token", "testToken");
 
     getPosts.mockResolvedValue({
-      posts: [{ _id: "12345", message: "Hello everyone!" }],
+      posts: [{ _id: "12345", message: "Hello everyone!", likes: [] }],
       token: "newToken",
     });
 
@@ -196,15 +196,18 @@ describe("Create comment form", () => {
       token: "finalToken",
     });
 
-    render(<FeedPage />)
+    render(<FeedPage />);
     const user = userEvent.setup();
-    const messageInput = await screen.findByRole("textbox", { name: "Post a comment" })
-    const postButton = await screen.getByRole("button", {name: "Post Comment"});
-    
-    await user.type(messageInput, "Good post")
-    await user.click(postButton);
-    
-    expect(await screen.findByText("Good post")).toBeTruthy()
+    const messageInput = await screen.findByRole("textbox", {
+      name: "Post a comment",
+    });
+    const postButton = await screen.getByRole("button", {
+      name: "Post Comment",
+    });
 
+    await user.type(messageInput, "Good post");
+    await user.click(postButton);
+
+    expect(await screen.findByText("Good post")).toBeTruthy();
   });
 });
