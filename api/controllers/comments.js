@@ -1,5 +1,6 @@
 const Comment = require("../models/comment");
 const { generateToken } = require("../lib/token");
+const notifyPostsUpdated = require("../utils/notifyPostsUpdated");
 
 async function getComments(req, res) {
   const comments = await Comment.find({ post: req.params.postId });
@@ -15,6 +16,9 @@ async function createComment(req, res) {
   });
 
   await comment.save();
+
+  	notifyPostsUpdated(req);
+
   const token = generateToken(req.user_id);
   res.status(201).json({ comment, token });
 }
