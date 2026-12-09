@@ -1,12 +1,30 @@
 import { useParams } from "react-router";
+import { useEffect, useState } from "react";
+import { getProfile } from "../../services/profile";
+import Post from "../../components/Post";
 
 export function ProfilePage() {
-    const {userId} = useParams();
+  const { userId } = useParams(); // Read userId from URL
+  const [profile, setProfile] = useState(null); // Store user details and posts returned by API
 
-    return (
-        <main>
-            <h1>Profile</h1>
-            <p>User ID from the URL: {userId}</p>
-        </main>
-    )
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+
+    getProfile(userId, token).then((data) => {
+      localStorage.setItem("token", data.token);
+      setProfile(data);
+    });
+  }, [userId]);
+
+  if (!profile) return <p>Loading profile...</p>;
+
+  return (
+    <main>
+      <h1>{profile.user.username}</h1>
+      {/* Render all of users posts */}
+      {profile.posts.map((post) => (
+        <Post key={post._id} post={post} />
+      ))}
+    </main>
+  );
 }
