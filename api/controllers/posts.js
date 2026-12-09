@@ -20,7 +20,7 @@ async function createPost(req, res) {
 	const post = new Post({
 		message: req.body.message,
 		user: req.user_id,
-		image: req.file ? {
+		img: req.file ? {
 			data: req.file.buffer,
 			contentType: req.file.mimetype,
 		} : undefined,

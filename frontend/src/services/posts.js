@@ -95,3 +95,18 @@ export async function deletePost(postId, token) {
 	}
 	return response.json();
 }
+
+export async function getPostImage(postId, token) {
+	const response = await fetch(`${BACKEND_URL}/posts/${postId}/image`, {
+		method: "GET", 
+		headers: {
+			Authorization: `Bearer ${token}`,
+		},
+	});
+	if (!response.ok) {
+		throw new Error("Unable to get image");
+}
+// response.blob() converts the response into a format the browser can work with as a file.
+	return response.blob();
+}
+

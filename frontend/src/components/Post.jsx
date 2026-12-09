@@ -1,14 +1,12 @@
-import{ useState } from "react";
+import{ useState, useEffect } from "react";
 import DeletePostButton from "./DeletePostButton";
 import LikePostButton from "./LikePostButton";
-
+import { getPostImage } from "../services/posts";
 import EditPostForm from "./EditPostForm";
-
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
-
 
 // props: post
 import CommentList from "./CommentList";
+
 
 function Post(props) {
 	// This is giving true or false if the likes array has the current user ID inside of it, then we pass it as a prop to the likeButton to determine what to display based on this and which text/ functionality the button should have
@@ -16,6 +14,33 @@ function Post(props) {
 	// Checks if the currently logged in user is the owner of the post - true/false
 	const currentUserId = props.userId;
 	const authorId = props.post.user?._id;
+
+	const [imageUrl, setImageUrl] = useState(null);
+
+	useEffect(() => {
+		let objectUrl; 
+
+		const fetchImage = async () => {
+			try {
+				const token = localStorage.getItem("token");
+				const imageBlob = await getPostImage(props.post._id, token)
+				console.log(imageBlob)
+				objectUrl = URL.createObjectURL(imageBlob);
+				setImageUrl(objectUrl);
+			} catch (error) {
+				console.error(error)
+			}
+		};
+		if (props.post.img?.contentType) {
+			fetchImage();
+		}
+
+		return () => {
+			if (objectUrl) {
+				URL.revokeObjectURL(objectUrl);
+			}
+		};
+	}, [props.post._id, props.post.img?.contentType])
 
 	let isOwner = false;
 
@@ -51,9 +76,9 @@ function Post(props) {
 			) : (
 			<p>{message}</p>
 			)}
-			{props.post.img && (
+			{imageUrl && (
 				<img
-					src={`${BACKEND_URL}/posts/${props.post._id}/image`}
+					src={imageUrl}
 					alt="Post attachment"
 				/>
 			)}

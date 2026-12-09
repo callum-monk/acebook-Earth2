@@ -20,6 +20,7 @@ export function CreatePostForm({token, onPostCreated}){
                 localStorage.setItem("token", response.token);
                 setMessage("");
                 setImage(null);
+                event.target.reset();
             }
 
             onPostCreated?.();
