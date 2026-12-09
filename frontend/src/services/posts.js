@@ -33,6 +33,21 @@ export async function createPost(message, token) {
 	return response.json();
 }
 
+export async function editPost(postId, message, token) {
+	const response = await fetch(`${BACKEND_URL}/posts/${postId}/edit`, {
+		method: "POST",
+		headers: {
+			"Content-Type": "application/json",
+			Authorization: `Bearer ${token}`,
+		},
+		body: JSON.stringify({ message: message }),
+	});
+	if (!response.ok) {
+		throw new Error("Unable to edit post");
+	}
+	return response.json();
+}
+
 export async function likePost(postId, token) {
 	const response = await fetch(`${BACKEND_URL}/posts/${postId}/likes`, {
 		method: "POST",

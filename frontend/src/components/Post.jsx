@@ -1,6 +1,11 @@
+import{ useState } from "react";
 import DeletePostButton from "./DeletePostButton";
 import LikePostButton from "./LikePostButton";
 
+import EditPostForm from "./EditPostForm";
+
+
+// props: post
 import CommentList from "./CommentList";
 
 function Post(props) {
@@ -23,11 +28,27 @@ function Post(props) {
 			timeStyle: "short",
 		});
 
+	// Editing features
+  // 	const isUserAuthor = props.userId === props.post.user._id.toString(); replaced by isOwner
+
+	const [isEditing, setIsEditing] = useState(false);
+	const [message, setMessage] = useState(props.post.message);
+
+
 	return (
 		<>
 			<article key={props.post._id}>
 				<p>{props.post.user?.username}</p>
-				<p>{props.post.message}</p>
+				{isEditing ? (
+				<EditPostForm
+					post={props.post}
+					postId={props.post._id}
+					message={message}
+					setMessage={setMessage}
+					setIsEditing={setIsEditing}/>
+			) : (
+			<p>{message}</p>
+			)}
 				{/* Changed to created at so datetime doesn't update with every comment or like */}
 				<p>{formatDate(props.post.createdAt)}</p>
 				<br />
@@ -39,7 +60,8 @@ function Post(props) {
 				/>
 				{/* display the delete post button only on posts the current user is the creator of */}
 				{/* { isOwner && <button>Delete Post</button>} */}
-				{isOwner && (
+      {isOwner && (<button onClick= {() => {setIsEditing(true)}}>Edit Post</button>)} 	
+      {isOwner && 
 					<DeletePostButton
 						postId={props.post._id}
 						onDeleted={props.onDeleted}

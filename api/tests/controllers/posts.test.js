@@ -1,5 +1,6 @@
 const request = require("supertest");
 const JWT = require("jsonwebtoken");
+import mongoose from "mongoose";
 
 const app = require("../../app");
 const Post = require("../../models/post");
@@ -26,6 +27,7 @@ function createToken(userId) {
 }
 
 let token;
+
 describe("/posts", () => {
   let user;
   
@@ -38,14 +40,16 @@ describe("/posts", () => {
     });
     
     await user.save();
-    await Post.deleteMany({});
     token = createToken(user.id);
+    await Post.deleteMany({});
   });
 
   afterEach(async () => {
     await User.deleteMany({});
     await Post.deleteMany({});
   });
+
+  // let token;
 
   describe("POST, when a valid token is present", () => {
     test("responds with a 201", async () => {
@@ -217,4 +221,79 @@ describe("/posts", () => {
       expect(response.body.token).toEqual(undefined);
     });
   });
+
+  // Post editing feature tests
+
+  describe("POST edits, when a valid token is present", () => {
+    test("edits a post and responds with a 200", async () => {
+      const post = new Post({ message: "howdy!", user: user._id });
+      await post.save();
+      const response = await request(app)
+        .post(`/posts/${post._id}/edit`)
+        .set("Authorization", `Bearer ${token}`)
+        .send({ message: "Hello World!" });
+      expect(response.status).toEqual(200);
+    });
+    test("edits a post and the text is the edited version", async () => {
+      const post = new Post({ message: "howdy!", user: user._id });
+      await post.save();
+
+      const response = await request(app)
+        .post(`/posts/${post._id}/edit`)
+        .set("Authorization", `Bearer ${token}`)
+        .send({ message: "Hello World!" });
+
+      const posts = await Post.find();
+      expect(posts[0].message).toEqual("Hello World!");
+    })
+    test("returns error when no text is provided and original post is unchanged", async () => {
+      const post = new Post({ message: "howdy!", user: user._id });
+      await post.save();
+      const response = await request(app)
+        .post(`/posts/${post._id}/edit`)
+        .set("Authorization", `Bearer ${token}`)
+        .send({ message: "" });
+      expect(response.status).toEqual(400);
+      const unchangedPost = await Post.findById(post._id);
+      expect(unchangedPost.message).toEqual("howdy!");
+    })
+    test("returns error when only whitespace is provided and original post is unchanged", async () => {
+      const post = new Post({ message: "howdy!", user: user._id });
+      await post.save();
+      const response = await request(app)
+        .post(`/posts/${post._id}/edit`)
+        .set("Authorization", `Bearer ${token}`)
+        .send({ message: "    " });
+      expect(response.status).toEqual(400);
+      const unchangedPost = await Post.findById(post._id);
+      expect(unchangedPost.message).toEqual("howdy!");
+    })
+    test("returns error when no post exists", async () => {
+      const postId = new mongoose.Types.ObjectId();
+      const response = await request(app)
+        .post(`/posts/${postId}/edit`)
+        .set("Authorization", `Bearer ${token}`)
+        .send({ message: "" });
+      expect(response.status).toEqual(404);
+    })
+    test("returns error when wrong user tries to edit post", async () => {
+      const otherUser = new User ({
+        username: "otherUser",
+        email: "other@test.com",
+        password: "Password1234",
+      });
+      await otherUser.save()
+      const post = new Post({ message: "howdy!", user: user._id });
+      await post.save();
+      const otherUserToken = createToken(otherUser.id);
+      const response = await request(app)
+        .post(`/posts/${post._id}/edit`)
+        .set("Authorization", `Bearer ${otherUserToken}`)
+        .send({ message: "I've hacked your post!" });
+      expect(response.status).toEqual(403);
+      const unchangedPost = await Post.findById(post._id);
+      expect(unchangedPost.message).toEqual("howdy!");
+    })
+  });
 });
+

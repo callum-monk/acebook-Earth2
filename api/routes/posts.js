@@ -10,6 +10,11 @@ router.post("/", PostsController.createPost);
 router.post("/:id/likes", PostsController.likePost);
 // Route for unliking post via the delete request - found in services/posts.js in the FE
 router.delete("/:id/likes", PostsController.unlikePost);
+
+// Route for editing a post
+router.post("/:id/edit", PostsController.editPost);
+
+// Route for commenting on a post
 router.delete("/:id", PostsController.deletePost);
 router.get("/:postId/comments", CommentsController.getComments);
 router.post("/:postId/comments", CommentsController.createComment);
