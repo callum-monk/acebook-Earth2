@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate, useOutletContext } from "react-router";
 
 import { login } from "../../services/authentication";
+import { saveToken } from "../../services/token";
 
 export function LoginPage() {
 	const [email, setEmail] = useState("");
@@ -14,7 +15,7 @@ export function LoginPage() {
 		event.preventDefault();
 		try {
 			const token = await login(email, password);
-			localStorage.setItem("token", token);
+			saveToken(token);
 			setIsLoggedIn(true);
 			navigate("/posts");
 		} catch (err) {

@@ -1,5 +1,6 @@
 import { editPost } from "../services/posts";
 import { useState } from "react";
+import { saveToken } from "../services/token";
 
 // props: postId, message, setMessage, setIsEditing
 const EditPostForm = (props) => {
@@ -22,7 +23,7 @@ const EditPostForm = (props) => {
             const token = localStorage.getItem("token");
             const response = await editPost(props.postId, props.message, token)
             if (response.token) {
-					localStorage.setItem("token", response.token);
+                    saveToken(response.token);
 			}
             props.setIsEditing(false)
             // Could add an onEdit to fetchposts() here but I think WebSocket will handle this

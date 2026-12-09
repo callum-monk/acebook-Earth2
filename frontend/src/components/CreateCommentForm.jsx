@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { createComment } from "../services/comments";
+import { saveToken } from "../services/token";
 
 export function CreateCommentForm({ token, post_id, onCommentCreated }) {
   const [message, setMessage] = useState("");
@@ -14,7 +15,7 @@ export function CreateCommentForm({ token, post_id, onCommentCreated }) {
     try {
       const response = await createComment(post_id, message, token);
       if (response.token) {
-        localStorage.setItem("token", response.token);
+        saveToken(response.token);
         setMessage("");
       }
       onCommentCreated?.();

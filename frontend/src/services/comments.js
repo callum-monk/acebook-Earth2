@@ -1,3 +1,5 @@
+import { handleExpiredToken } from "./token";
+
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
 export async function getComments(post_id, token) {
@@ -13,6 +15,7 @@ export async function getComments(post_id, token) {
   );
 
   if (response.status !== 200) {
+    handleExpiredToken(response);
     throw new Error("Unable to fetch comments");
   }
   const data = await response.json();
@@ -34,6 +37,7 @@ export async function createComment(post_id, message, token) {
     requestOptions,
   );
   if (!response.ok) {
+    handleExpiredToken(response);
     throw new Error("Unable to create comment");
   }
   return response.json();

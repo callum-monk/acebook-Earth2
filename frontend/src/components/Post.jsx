@@ -61,7 +61,7 @@ function Post(props) {
 				{/* display the delete post button only on posts the current user is the creator of */}
 				{/* { isOwner && <button>Delete Post</button>} */}
       {isOwner && (<button onClick= {() => {setIsEditing(true)}}>Edit Post</button>)} 	
-      {isOwner && 
+      {isOwner && ( 
 					<DeletePostButton
 						postId={props.post._id}
 						onDeleted={props.onDeleted}

@@ -4,6 +4,7 @@ import { useNavigate } from "react-router";
 import Comment from "./Comment";
 import { CreateCommentForm } from "./CreateCommentForm";
 import { socket } from "../services/socket";
+import { saveToken } from "../services/token";
 
 function CommentList(props) {
   // refresh key logiv replaced with Socket.IO
@@ -23,7 +24,7 @@ function CommentList(props) {
     getComments(props.post_id, token)
         .then((data) => {
           console.log(data);
-          localStorage.setItem("token", data.token);
+          saveToken(data.token);
           setComments(data.comment);
         })
         .catch((err) => {
