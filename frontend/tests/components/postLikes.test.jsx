@@ -13,11 +13,27 @@ vi.mock("../../src/services/posts", () => ({
 	unlikePost: vi.fn(),
 }));
 
+// Give each post an empty comments list without calling the real API
+vi.mock("../../src/services/comments", () => ({
+	getComments: async () => ({ comment: [], token: "test-token" }),
+	createComment: vi.fn(),
+}));
+
+// Keep the socket from connecting and triggering extra feed requests
+vi.mock("../../src/services/socket", () => ({
+	socket: {
+		on: vi.fn(),
+		off: vi.fn(),
+		connect: vi.fn(),
+		disconnect: vi.fn(),
+	},
+}));
+
 const userId = "current-user";
 const post = {
 	_id: "123",
 	message: "A post for testing likes",
-	updatedAt: "2026-12-07T13:38:00Z",
+	createdAt: "2026-12-07T13:38:00Z",
 	likes: [],
 };
 

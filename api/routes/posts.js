@@ -15,6 +15,7 @@ router.delete("/:id/likes", PostsController.unlikePost);
 router.post("/:id/edit", PostsController.editPost);
 
 // Route for commenting on a post
+router.delete("/:id", PostsController.deletePost);
 router.get("/:postId/comments", CommentsController.getComments);
 router.post("/:postId/comments", CommentsController.createComment);
 

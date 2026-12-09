@@ -75,3 +75,16 @@ export async function unlikePost(postId, token) {
 	}
 	return response.json();
 }
+
+export async function deletePost(postId, token) {
+	const response = await fetch(`${BACKEND_URL}/posts/${postId}`, {
+		method: "DELETE",
+		headers: {
+			Authorization: `Bearer ${token}`,
+		},
+	});
+	if (!response.ok) {
+		throw new Error("Unable to delete post");
+	}
+	return response.json();
+}

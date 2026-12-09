@@ -70,7 +70,7 @@ export function FeedPage() {
 			/>
 			<div className="feed" role="feed">
 				{posts.map((post) => (
-					<Post post={post} onLiked={fetchPosts} key={post._id} userId={userId} />
+					<Post post={post} onLiked={fetchPosts} key={post._id} userId={userId} onDeleted={fetchPosts}/>
 				))}
 			</div>
 		</>
