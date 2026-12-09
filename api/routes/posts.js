@@ -30,6 +30,7 @@ router.delete("/:id", PostsController.deletePost);
 
 // Images
 router.get("/:id/image", PostsController.getPostImage);
+router.delete("/:id/image", PostsController.deleteImage);
 
 // Commenting on a post
 router.get("/:postId/comments", CommentsController.getComments);

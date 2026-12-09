@@ -72,7 +72,9 @@ function Post(props) {
 					postId={props.post._id}
 					message={message}
 					setMessage={setMessage}
-					setIsEditing={setIsEditing}/>
+					setIsEditing={setIsEditing}
+					setImageUrl={setImageUrl}
+					onEdited={props.onEdited}/>
 			) : (
 			<p>{message}</p>
 			)}

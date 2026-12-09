@@ -157,8 +157,6 @@ async function deletePost(req, res) {
 	return res.status(200).json({ message: "Post deleted", token: newToken });
 }
 
-
-//COME BACK HERE
 async function getPostImage(req, res)  {
 	const postId = req.params.id;
 
@@ -176,6 +174,21 @@ async function getPostImage(req, res)  {
 	res.send(post.img.data);
 }
 
+async function deleteImage(req, res) {
+	const postId = req.params.id;
+	const userId = req.user_id;
+
+	if (!isObjectIdOrHexString(postId)) {
+		return res.status(400).json({ message: "Invalid post ID "});
+	}
+
+	await Post.updateOne({_id: postId}, {$unset: {img: 1}})
+
+	const newToken = generateToken(userId);
+
+	return res.status(200).json({ message: "Post deleted", token: newToken });
+}
+
 const PostsController = {
 	getAllPosts: getAllPosts,
 	createPost: createPost,
@@ -187,6 +200,7 @@ const PostsController = {
 	deletePost: deletePost,
 
 	getPostImage: getPostImage,
+	deleteImage: deleteImage,
 };
 
 module.exports = PostsController;

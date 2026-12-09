@@ -110,3 +110,16 @@ export async function getPostImage(postId, token) {
 	return response.blob();
 }
 
+export async function deleteImage(postId, token) {
+	const response = await fetch(`${BACKEND_URL}/posts/${postId}/image`, {
+		method: "DELETE",
+		headers: {
+			Authorization: `Bearer ${token}`,
+		},
+	});
+	if (!response.ok) {
+		throw new Error("Unable to delete image");
+	}
+	return response.json();
+}
+
