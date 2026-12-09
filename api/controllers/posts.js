@@ -20,7 +20,12 @@ async function createPost(req, res) {
 	const post = new Post({
 		message: req.body.message,
 		user: req.user_id,
+		image: req.file ? {
+			data: req.file.buffer,
+			contentType: req.file.mimetype,
+		} : undefined,
 	});
+
 	await post.save();
 
   	notifyPostsUpdated(req);
@@ -152,6 +157,25 @@ async function deletePost(req, res) {
 	return res.status(200).json({ message: "Post deleted", token: newToken });
 }
 
+
+//COME BACK HERE
+async function getPostImage(req, res)  {
+	const postId = req.params.id;
+
+	if (!isObjectIdOrHexString(postId)) {
+		return res.status(400).json({ message: "Invalid post ID "});
+	}
+
+	const post = await Post.findById(postId);
+
+	if (!post || !post.img || !post.img.data) {
+		return res.status(404).json({ message: "Image not found"});
+	}
+
+	res.set("Content-Type", post.img.data.contentType);
+	res.send(post.img.data);
+}
+
 const PostsController = {
 	getAllPosts: getAllPosts,
 	createPost: createPost,
@@ -161,6 +185,8 @@ const PostsController = {
 
 	editPost: editPost,
 	deletePost: deletePost,
+
+	getPostImage: getPostImage,
 };
 
 module.exports = PostsController;

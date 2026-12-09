@@ -9,6 +9,10 @@ const PostSchema = new mongoose.Schema(
 			required: true,
 			trim: true,
 		},
+		img: {
+			data: Buffer,
+			contentType: String,
+		},
 		likes: {
       // ObjectId is the type of ID MongoDB gives each user and we make that into a list
 			type: [mongoose.Schema.Types.ObjectId],

@@ -4,6 +4,8 @@ import LikePostButton from "./LikePostButton";
 
 import EditPostForm from "./EditPostForm";
 
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
+
 
 // props: post
 import CommentList from "./CommentList";
@@ -49,6 +51,12 @@ function Post(props) {
 			) : (
 			<p>{message}</p>
 			)}
+			{props.post.img && (
+				<img
+					src={`${BACKEND_URL}/posts/${props.post._id}/image`}
+					alt="Post attachment"
+				/>
+			)}
 				{/* Changed to created at so datetime doesn't update with every comment or like */}
 				<p>{formatDate(props.post.createdAt)}</p>
 				<br />
@@ -61,7 +69,7 @@ function Post(props) {
 				{/* display the delete post button only on posts the current user is the creator of */}
 				{/* { isOwner && <button>Delete Post</button>} */}
       {isOwner && (<button onClick= {() => {setIsEditing(true)}}>Edit Post</button>)} 	
-      {isOwner && 
+      {isOwner && (
 					<DeletePostButton
 						postId={props.post._id}
 						onDeleted={props.onDeleted}
