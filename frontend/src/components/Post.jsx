@@ -29,7 +29,7 @@ function Post(props) {
 		});
 
 	// Editing features
-  // 	const isUserAuthor = props.userId === props.post.user._id.toString(); replaced by isOwner
+  	// Replaced by isOwner: const isUserAuthor = props.userId === props.post.user._id.toString()
 
 	const [isEditing, setIsEditing] = useState(false);
 	const [message, setMessage] = useState(props.post.message);
@@ -39,6 +39,7 @@ function Post(props) {
 		<>
 			<article key={props.post._id}>
 				<p>{props.post.user?.username}</p>
+				{/* if user has clicked edit button, edit input box appears, otherwise the message is shown*/}
 				{isEditing ? (
 				<EditPostForm
 					post={props.post}
@@ -58,10 +59,10 @@ function Post(props) {
 					onLiked={props.onLiked}
 					likedByMe={likedByMe}
 				/>
-				{/* display the delete post button only on posts the current user is the creator of */}
+				{/* display the delete post and edit buttons only on posts the current user is the creator of */}
 				{/* { isOwner && <button>Delete Post</button>} */}
       {isOwner && (<button onClick= {() => {setIsEditing(true)}}>Edit Post</button>)} 	
-      {isOwner && ( 
+      {isOwner && (
 					<DeletePostButton
 						postId={props.post._id}
 						onDeleted={props.onDeleted}
