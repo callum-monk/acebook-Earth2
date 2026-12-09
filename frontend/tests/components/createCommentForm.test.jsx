@@ -192,7 +192,7 @@ describe("Create comment form", () => {
     });
 
     getComments.mockResolvedValueOnce({
-      comment: [{ post_id: "123", message: "Good post" }],
+      comment: [{ post_id: "123", message: "Good post", commenter: {id: "123", username: "Test commenter"} }],
       token: "finalToken",
     });
 
