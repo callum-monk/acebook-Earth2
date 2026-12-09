@@ -12,7 +12,12 @@ async function getProfile(req, res) {
     .sort({ createdAt: -1, _id: -1 });
 
   const token = generateToken(req.user_id);
-  return res.status(200).json({ user, posts, token });
+  return res.status(200).json({
+    user,
+    posts,
+    token,
+    viewerUserId: req.user_id,
+  });
 }
 
 const ProfileController = {
