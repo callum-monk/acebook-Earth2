@@ -12,11 +12,14 @@ export async function getProfile(userId, token) {
     requestOptions,
   );
 
+  const data = await response.json();
+
   if (!response.ok) {
-    throw new Error(`Unable to fetch profile (${response.status})`)
+    throw new Error(
+      data.message || `Unable to fetch profile (${response.status})`,
+    );
   }
 
-  const data = await response.json();
   // console.log("Profile API:", response.url, response.status, data);
   return data;
 }
