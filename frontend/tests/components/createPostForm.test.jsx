@@ -189,7 +189,6 @@ describe("Create Post Form", () => {
         localStorage.setItem("token", "testToken");
         const picFile = new File(['fake image content'], 'file.png', { type: 'image/png' })
 
-
         getPosts.mockResolvedValueOnce({
             posts: [],
             token: "newToken"
@@ -237,17 +236,5 @@ describe("Create Post Form", () => {
         );
         expect(await screen.findByText("Hello everyone!")).toBeTruthy();
         expect(await screen.findByRole("img", {name: "Post attachment"})).toBeTruthy();
+      });
     });
-
-    render(<FeedPage />);
-
-    const user = userEvent.setup();
-    const messageInput = await screen.findByLabelText("Make a Post");
-    const postButton = screen.getByRole("button", { name: "Post" });
-
-    await user.type(messageInput, "Hello everyone!");
-    await user.click(postButton);
-
-    expect(await screen.findByText("Hello everyone!")).toBeTruthy();
-  });
-});
