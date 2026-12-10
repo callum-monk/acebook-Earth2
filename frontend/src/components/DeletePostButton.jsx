@@ -1,6 +1,7 @@
 import React from "react";
 import { useState, useRef } from "react";
 import { deletePost } from "../services/posts";
+import { saveToken } from "../services/token";
 
 const DeletePostButton = (props) => {
 	const [error, setError] = useState("");
@@ -10,7 +11,7 @@ const DeletePostButton = (props) => {
 			const token = localStorage.getItem("token");
 			const response = await deletePost(props.postId, token);
 			if (response.token) {
-				localStorage.setItem("token", response.token);
+				saveToken(response.token);
 			}
 			props.onDeleted();
 		} catch (error) {

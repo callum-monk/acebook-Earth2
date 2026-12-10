@@ -1,6 +1,7 @@
 import React from "react";
 import { likePost, unlikePost } from "../services/posts";
 import { useState } from "react";
+import { saveToken } from "../services/token";
 
 // props: postID, onLiked
 const LikePostButton = (props) => {
@@ -13,7 +14,7 @@ const LikePostButton = (props) => {
 				const token = localStorage.getItem("token");
 				response = await unlikePost(props.postId, token);
 				if (response.token) {
-					localStorage.setItem("token", response.token);
+					saveToken(response.token);
 				}
 				props.onLiked();
 			} catch (error) {
@@ -26,7 +27,7 @@ const LikePostButton = (props) => {
 				const token = localStorage.getItem("token");
 				response = await likePost(props.postId, token);
 				if (response.token) {
-					localStorage.setItem("token", response.token);
+					saveToken(response.token);
 				}
 				// The feed passed down fetchPosts as onLiked, so call it after saving the like.
 				props.onLiked();

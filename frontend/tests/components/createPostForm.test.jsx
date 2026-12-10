@@ -14,19 +14,22 @@ vi.mock("../../src/services/posts", () => {
 });
 
 vi.mock("react-router", () => {
-    const navigateMock = vi.fn();
-    const useNavigateMock = () => navigateMock;
-    return { useNavigate: useNavigateMock };
+  const navigateMock = vi.fn();
+  const useNavigateMock = () => navigateMock;
+  return {
+    useNavigate: useNavigateMock,
+    Link: ({ to, children }) => <a href={to}>{children}</a>,
+  };
 });
 
 describe("Create Post Form", () => {
-    beforeEach(() => {
-        vi.resetAllMocks();
-        localStorage.clear();
-    });
+  beforeEach(() => {
+    vi.resetAllMocks();
+    localStorage.clear();
+  });
 
-    test("It displays the create post form", () => {
-        render(<CreatePostForm token="testToken" />);
+  test("It displays the create post form", () => {
+    render(<CreatePostForm token="testToken" />);
 
         const messageInput = screen.getByLabelText("Make a Post");
         const imageInput = screen.getByLabelText("Upload Image")
@@ -37,54 +40,54 @@ describe("Create Post Form", () => {
         expect(postButton).toBeTruthy();
     });
 
-    test("It allows a user to type a message", async () => {
-        render(<CreatePostForm token="testToken" />);
+  test("It allows a user to type a message", async () => {
+    render(<CreatePostForm token="testToken" />);
 
-        const user = userEvent.setup();
-        const messageInput = screen.getByLabelText("Make a Post");
+    const user = userEvent.setup();
+    const messageInput = screen.getByLabelText("Make a Post");
 
-        await user.type(messageInput, "Hello everyone!");
+    await user.type(messageInput, "Hello everyone!");
 
-        expect(messageInput.value).toEqual("Hello everyone!");
-    });
+    expect(messageInput.value).toEqual("Hello everyone!");
+  });
 
-    test("It prevents a user from submitting an empty post", async () => {
-        render(<CreatePostForm token="testToken" />);
+  test("It prevents a user from submitting an empty post", async () => {
+    render(<CreatePostForm token="testToken" />);
 
-        const user = userEvent.setup();
-        const postButton = screen.getByRole("button", { name: "Post" });
+    const user = userEvent.setup();
+    const postButton = screen.getByRole("button", { name: "Post" });
 
-        await user.click(postButton);
+    await user.click(postButton);
 
-        expect(screen.getByText("Please enter a message!")).toBeTruthy();
-        expect(createPost).not.toHaveBeenCalled();
-    });
+    expect(screen.getByText("Please enter a message!")).toBeTruthy();
+    expect(createPost).not.toHaveBeenCalled();
+  });
 
-    test("It prevents a user from submitting a whitespace-only post", async () => {
-        render(<CreatePostForm token="testToken" />);
+  test("It prevents a user from submitting a whitespace-only post", async () => {
+    render(<CreatePostForm token="testToken" />);
 
-        const user = userEvent.setup();
-        const messageInput = screen.getByLabelText("Make a Post");
-        const postButton = screen.getByRole("button", { name: "Post" });
+    const user = userEvent.setup();
+    const messageInput = screen.getByLabelText("Make a Post");
+    const postButton = screen.getByRole("button", { name: "Post" });
 
-        await user.type(messageInput, "   ");
-        await user.click(postButton);
+    await user.type(messageInput, "   ");
+    await user.click(postButton);
 
-        expect(screen.getByText("Please enter a message!")).toBeTruthy();
-        expect(createPost).not.toHaveBeenCalled();
-    });
+    expect(screen.getByText("Please enter a message!")).toBeTruthy();
+    expect(createPost).not.toHaveBeenCalled();
+  });    
+  
+  test("It allows a user to submit a valid text-only post", async () => {
+    createPost.mockResolvedValue({ token: "newToken" });
 
-    test("It allows a user to submit a valid text-only post", async () => {
-        createPost.mockResolvedValue({ token: "newToken" });
+    render(<CreatePostForm token="testToken" />);
 
-        render(<CreatePostForm token="testToken" />);
+    const user = userEvent.setup();
+    const messageInput = screen.getByLabelText("Make a Post");
+    const postButton = screen.getByRole("button", { name: "Post" });
 
-        const user = userEvent.setup();
-        const messageInput = screen.getByLabelText("Make a Post");
-        const postButton = screen.getByRole("button", { name: "Post" });
-
-        await user.type(messageInput, "Hello everyone!");
-        await user.click(postButton);
+    await user.type(messageInput, "Hello everyone!");
+    await user.click(postButton);
 
         expect(createPost).toHaveBeenCalledWith(
             "Hello everyone!",
@@ -116,71 +119,66 @@ describe("Create Post Form", () => {
         );
     });
 
-    test("It displays an error if creating a post fails", async () => {
-        createPost.mockRejectedValue(new Error("Request failed"));
+  test("It displays an error if creating a post fails", async () => {
+    createPost.mockRejectedValue(new Error("Request failed"));
 
-        render(<CreatePostForm token="testToken" />);
+    render(<CreatePostForm token="testToken" />);
 
-        const user = userEvent.setup();
-        const messageInput = screen.getByLabelText("Make a Post");
-        const postButton = screen.getByRole("button", { name: "Post" });
+    const user = userEvent.setup();
+    const messageInput = screen.getByLabelText("Make a Post");
+    const postButton = screen.getByRole("button", { name: "Post" });
 
-        await user.type(messageInput, "Hello everyone!");
-        await user.click(postButton);
+    await user.type(messageInput, "Hello everyone!");
+    await user.click(postButton);
 
-        expect(await screen.findByText("Unable to create post")).toBeTruthy();
+    expect(await screen.findByText("Unable to create post")).toBeTruthy();
+  });
+
+  test("It clears the message after a successful post", async () => {
+    createPost.mockResolvedValue({ token: "newToken" });
+
+    render(<CreatePostForm token="testToken" />);
+
+    const user = userEvent.setup();
+    const messageInput = screen.getByLabelText("Make a Post");
+    const postButton = screen.getByRole("button", { name: "Post" });
+
+    await user.type(messageInput, "Hello everyone!");
+    await user.click(postButton);
+
+    await waitFor(() => {
+      expect(messageInput.value).toEqual("");
+    });
+  });
+
+  test("It notifies the feedpage after a successful submission", async () => {
+    createPost.mockResolvedValue({ token: "newToken" });
+
+    const onPostCreated = vi.fn();
+
+    render(<CreatePostForm token="testToken" onPostCreated={onPostCreated} />);
+
+    const user = userEvent.setup();
+    const messageInput = screen.getByLabelText("Make a Post");
+    const postButton = screen.getByRole("button", { name: "Post" });
+
+    await user.type(messageInput, "Hello everyone!");
+    await user.click(postButton);
+
+    await waitFor(() => {
+      expect(onPostCreated).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  test("It displays the create post form on the feed", async () => {
+    localStorage.setItem("token", "testToken");
+
+    getPosts.mockResolvedValue({
+      posts: [],
+      token: "newToken",
     });
 
-    test("It clears the message after a successful post", async () => {
-        createPost.mockResolvedValue({ token: "newToken" });
-
-        render(<CreatePostForm token="testToken" />);
-
-        const user = userEvent.setup();
-        const messageInput = screen.getByLabelText("Make a Post");
-        const postButton = screen.getByRole("button", { name: "Post" });
-
-        await user.type(messageInput, "Hello everyone!");
-        await user.click(postButton);
-
-        await waitFor(() => {
-            expect(messageInput.value).toEqual("");
-        });
-    });
-
-    test("It notifies the feedpage after a successful submission", async () => {
-        createPost.mockResolvedValue({ token: "newToken" });
-
-        const onPostCreated = vi.fn();
-
-        render(
-            <CreatePostForm
-            token="testToken"
-            onPostCreated={onPostCreated}
-            />
-        );
-
-        const user = userEvent.setup();
-        const messageInput = screen.getByLabelText("Make a Post");
-        const postButton = screen.getByRole("button", { name: "Post" });
-
-        await user.type(messageInput, "Hello everyone!");
-        await user.click(postButton);
-
-        await waitFor(() => {
-            expect(onPostCreated).toHaveBeenCalledTimes(1);
-        });
-    });
-
-    test("It displays the create post form on the feed", async () => {
-        localStorage.setItem("token", "testToken");
-
-        getPosts.mockResolvedValue({
-            posts: [],
-            token: "newToken"
-        });
-
-        render(<FeedPage />);
+    render(<FeedPage />);
 
         expect(await screen.findByLabelText("Make a Post")).toBeTruthy();
         expect(await screen.findByLabelText("Upload Image")).toBeTruthy();
@@ -241,5 +239,15 @@ describe("Create Post Form", () => {
         expect(await screen.findByRole("img", {name: "Post attachment"})).toBeTruthy();
     });
 
+    render(<FeedPage />);
 
+    const user = userEvent.setup();
+    const messageInput = await screen.findByLabelText("Make a Post");
+    const postButton = screen.getByRole("button", { name: "Post" });
+
+    await user.type(messageInput, "Hello everyone!");
+    await user.click(postButton);
+
+    expect(await screen.findByText("Hello everyone!")).toBeTruthy();
+  });
 });

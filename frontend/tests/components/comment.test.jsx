@@ -8,7 +8,10 @@ describe("Comment", () => {
     const testComment = {
       _id: "123",
       message: "Test comment",
-      commenter: "Test commenter",
+      commenter: {
+        id: "123",
+        username: "Test commenter"
+      },
     };
     render(<Comment comment={testComment} />);
 

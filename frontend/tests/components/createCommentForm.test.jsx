@@ -22,7 +22,10 @@ vi.mock("../../src/services/posts", () => {
 vi.mock("react-router", () => {
   const navigateMock = vi.fn();
   const useNavigateMock = () => navigateMock;
-  return { useNavigate: useNavigateMock };
+  return {
+    useNavigate: useNavigateMock,
+    Link: ({ to, children }) => <a href={to}>{children}</a>,
+  };
 });
 
 describe("Create comment form", () => {
@@ -157,7 +160,14 @@ describe("Create comment form", () => {
     localStorage.setItem("token", "testToken");
 
     getPosts.mockResolvedValue({
-      posts: [{ _id: "12345", message: "Hello everyone!", likes: [] }],
+      posts: [
+        {
+          _id: "12345",
+          message: "Hello everyone!",
+          likes: [],
+          user: { username: "testUser", _id: "6b16b37ad20bc401a0a0b8dd" },
+        },
+      ],
       token: "newToken",
     });
 
@@ -178,7 +188,14 @@ describe("Create comment form", () => {
     localStorage.setItem("token", "testToken");
 
     getPosts.mockResolvedValue({
-      posts: [{ _id: "12345", message: "Hello everyone!", likes: [] }],
+      posts: [
+        {
+          _id: "12345",
+          message: "Hello everyone!",
+          likes: [],
+          user: { username: "testUser", _id: "6b16b37ad20bc401a0a0b8dd" },
+        },
+      ],
       token: "newToken",
     });
 
@@ -192,7 +209,7 @@ describe("Create comment form", () => {
     });
 
     getComments.mockResolvedValueOnce({
-      comment: [{ post_id: "123", message: "Good post" }],
+      comment: [{ post_id: "123", message: "Good post", commenter: {id: "123", username: "Test commenter"} }],
       token: "finalToken",
     });
 

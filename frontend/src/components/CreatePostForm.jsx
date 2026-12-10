@@ -1,5 +1,6 @@
 import{useState} from "react";
 import{createPost} from "../services/posts";
+import { saveToken } from "../services/token";
 
 export function CreatePostForm({token, onPostCreated}){
 
@@ -17,7 +18,7 @@ export function CreatePostForm({token, onPostCreated}){
         try {
             const response = await createPost(message, image, token);
             if (response.token) {
-                localStorage.setItem("token", response.token);
+                saveToken(response.token);
                 setMessage("");
                 setImage(null);
                 event.target.reset();
