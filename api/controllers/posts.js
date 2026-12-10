@@ -20,7 +20,12 @@ async function createPost(req, res) {
 	const post = new Post({
 		message: req.body.message,
 		user: req.user_id,
+		img: req.file ? {
+			data: req.file.buffer,
+			contentType: req.file.mimetype,
+		} : undefined,
 	});
+
 	await post.save();
 
   	notifyPostsUpdated(req);
@@ -152,6 +157,38 @@ async function deletePost(req, res) {
 	return res.status(200).json({ message: "Post deleted", token: newToken });
 }
 
+async function getPostImage(req, res)  {
+	const postId = req.params.id;
+
+	if (!isObjectIdOrHexString(postId)) {
+		return res.status(400).json({ message: "Invalid post ID "});
+	}
+
+	const post = await Post.findById(postId);
+
+	if (!post || !post.img || !post.img.data) {
+		return res.status(404).json({ message: "Image not found"});
+	}
+
+	res.set("Content-Type", post.img.contentType);
+	res.send(post.img.data);
+}
+
+async function deleteImage(req, res) {
+	const postId = req.params.id;
+	const userId = req.user_id;
+
+	if (!isObjectIdOrHexString(postId)) {
+		return res.status(400).json({ message: "Invalid post ID "});
+	}
+
+	await Post.updateOne({_id: postId}, {$unset: {img: 1}})
+
+	const newToken = generateToken(userId);
+
+	return res.status(200).json({ message: "Post deleted", token: newToken });
+}
+
 const PostsController = {
 	getAllPosts: getAllPosts,
 	createPost: createPost,
@@ -161,6 +198,9 @@ const PostsController = {
 
 	editPost: editPost,
 	deletePost: deletePost,
+
+	getPostImage: getPostImage,
+	deleteImage: deleteImage,
 };
 
 module.exports = PostsController;
