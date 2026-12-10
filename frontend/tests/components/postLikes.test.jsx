@@ -8,92 +8,93 @@ import { getPosts, likePost, unlikePost } from "../../src/services/posts";
 
 // Replace the post service functions so we can test the feed without running the real API
 vi.mock("../../src/services/posts", () => ({
-	getPosts: vi.fn(),
-	likePost: vi.fn(),
-	unlikePost: vi.fn(),
+  getPosts: vi.fn(),
+  likePost: vi.fn(),
+  unlikePost: vi.fn(),
 }));
 
 const userId = "current-user";
 const post = {
-	_id: "123",
-	message: "A post for testing likes",
-	updatedAt: "2026-12-07T13:38:00Z",
-	likes: [],
+  _id: "123",
+  message: "A post for testing likes",
+  updatedAt: "2026-12-07T13:38:00Z",
+  likes: [],
+  user: { username: "testUser", _id: "6b16b37ad20bc401a0a0b8dd" },
 };
 
 beforeEach(() => {
-	vi.resetAllMocks();
-	localStorage.setItem("token", "test-token");
+  vi.resetAllMocks();
+  localStorage.setItem("token", "test-token");
 });
 
 afterEach(() => {
-	localStorage.removeItem("token");
+  localStorage.removeItem("token");
 });
 
 test("clicking Like and Unlike changes the button and count", async () => {
-	const likedPost = { ...post, likes: [userId] };
+  const likedPost = { ...post, likes: [userId] };
 
-	// Each mockResolvedValueOnce sets the reply for one call to getPosts
-	// The replies are used in order: opening the feed, after Like, then after Unlike
-	getPosts.mockResolvedValueOnce({
-		posts: [post],
-		userId,
-		token: "test-token",
-	});
-	getPosts.mockResolvedValueOnce({
-		posts: [likedPost],
-		userId,
-		token: "test-token",
-	});
-	getPosts.mockResolvedValueOnce({
-		posts: [post],
-		userId,
-		token: "test-token",
-	});
-	// Pretend both clicks succeeded so the button asks the feed to fetch the posts again
-	// The next getPosts reply provides the updated likes array for the label and count
-	likePost.mockResolvedValue({ token: "test-token" });
-	unlikePost.mockResolvedValue({ token: "test-token" });
+  // Each mockResolvedValueOnce sets the reply for one call to getPosts
+  // The replies are used in order: opening the feed, after Like, then after Unlike
+  getPosts.mockResolvedValueOnce({
+    posts: [post],
+    userId,
+    token: "test-token",
+  });
+  getPosts.mockResolvedValueOnce({
+    posts: [likedPost],
+    userId,
+    token: "test-token",
+  });
+  getPosts.mockResolvedValueOnce({
+    posts: [post],
+    userId,
+    token: "test-token",
+  });
+  // Pretend both clicks succeeded so the button asks the feed to fetch the posts again
+  // The next getPosts reply provides the updated likes array for the label and count
+  likePost.mockResolvedValue({ token: "test-token" });
+  unlikePost.mockResolvedValue({ token: "test-token" });
 
-	const user = userEvent.setup();
-	render(
-		<MemoryRouter>
-			<FeedPage />
-		</MemoryRouter>,
-	);
+  const user = userEvent.setup();
+  render(
+    <MemoryRouter>
+      <FeedPage />
+    </MemoryRouter>,
+  );
 
-	const likeButton = await screen.findByRole("button", { name: /👍 Like/ });
-	await user.click(likeButton);
+  const likeButton = await screen.findByRole("button", { name: /👍 Like/ });
+  await user.click(likeButton);
 
-	const unlikeButton = await screen.findByRole("button", {
-		name: /👎 Unlike/,
-	});
-	expect(screen.getByText("Likes: 1")).toBeInTheDocument();
+  const unlikeButton = await screen.findByRole("button", {
+    name: /👎 Unlike/,
+  });
+  expect(screen.getByText("Likes: 1")).toBeInTheDocument();
 
-	await user.click(unlikeButton);
+  await user.click(unlikeButton);
 
-	expect(
-		await screen.findByRole("button", { name: /👍 Like/ }),
-	).toBeInTheDocument();
-	expect(screen.getByText("Likes: 0")).toBeInTheDocument();
+  expect(
+    await screen.findByRole("button", { name: /👍 Like/ }),
+  ).toBeInTheDocument();
+  expect(screen.getByText("Likes: 0")).toBeInTheDocument();
 });
 
 test("shows Like when the only like belongs to someone else", async () => {
-	const likedPost = { ...post, likes: ["other-user"] };
-	getPosts.mockResolvedValue({
-		posts: [likedPost],
-		userId,
-		token: "test-token",
-	});
+  const likedPost = { ...post, likes: ["other-user"] };
+  getPosts.mockResolvedValue({
+    posts: [likedPost],
+    userId,
+    token: "test-token",
+  });
 
-	render(
-		<MemoryRouter>
-			<FeedPage />
-		</MemoryRouter>,
-	);
+  render(
+    <MemoryRouter>
+      <FeedPage />
+    </MemoryRouter>,
+  );
 
-	expect(
-		await screen.findByRole("button", { name: /👍 Like/ }),
-	).toBeInTheDocument();
-	expect(screen.getByText("Likes: 1")).toBeInTheDocument();
+  expect(
+    await screen.findByRole("button", { name: /👍 Like/ }),
+  ).toBeInTheDocument();
+  expect(screen.getByText("Likes: 1")).toBeInTheDocument();
 });
