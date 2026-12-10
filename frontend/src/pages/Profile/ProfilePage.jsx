@@ -1,6 +1,7 @@
 import { useParams } from "react-router";
 import { useEffect, useState, useCallback } from "react";
 import { getProfile } from "../../services/profile";
+import { saveToken } from "../../services/token";
 import Post from "../../components/Post";
 
 export function ProfilePage() {
@@ -13,7 +14,7 @@ export function ProfilePage() {
 
     getProfile(userId, token)
       .then((data) => {
-        localStorage.setItem("token", data.token);
+        saveToken(data.token);
         setProfile(data);
       })
       .catch((err) => {

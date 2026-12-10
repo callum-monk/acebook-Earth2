@@ -1,3 +1,4 @@
+import { handleExpiredToken } from "./token";
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
 export async function getProfile(userId, token) {
@@ -15,6 +16,8 @@ export async function getProfile(userId, token) {
   const data = await response.json();
 
   if (!response.ok) {
+    handleExpiredToken(response);
+
     throw new Error(
       data.message || `Unable to fetch profile (${response.status})`,
     );
