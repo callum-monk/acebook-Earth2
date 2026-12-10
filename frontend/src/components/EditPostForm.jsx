@@ -59,7 +59,7 @@ const EditPostForm = (props) => {
 		/>
         {errorMessage && <p>{ errorMessage }</p>}
     <button type="submit">Save changes</button>
-    {props.post.img && (<button onClick={handleImageDelete}> Delete image</button>)}
+    {props.post.img && (<button onClick={handleImageDelete}>Delete image</button>)}
     <button type="button" onClick={handleCancel}>Cancel</button>   
     </form>
 );

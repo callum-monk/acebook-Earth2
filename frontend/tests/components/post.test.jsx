@@ -49,6 +49,15 @@ describe("Post", () => {
     const textarea = screen.getByLabelText("Edit Post")
     expect(textarea).toHaveValue("test message")
   })
+  // NEED TO UPLOAD IMAGE
+  test.skip("When user clicks edit, delete image button appears", async () => {
+    const user = userEvent.setup();
+    render(<Post post={testPost} userId="6b16b37ad20bc401a0a0b8dd" />);
+    const editButton = screen.getByRole("button", {name: "Edit Post"});
+    await user.click(editButton);
+    const deleteImageButton = screen.getByRole("button", {name: "Delete image"});
+    expect(deleteImageButton).toBeInTheDocument()
+  })
   test("When a user edits a post, the text content is changed", async () => {
     const user = userEvent.setup();
     render(<Post post={testPost} userId="6b16b37ad20bc401a0a0b8dd" />);
