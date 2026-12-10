@@ -5,6 +5,7 @@ import { getPosts } from "../../services/posts";
 import Post from "../../components/Post";
 import { socket } from "../../services/socket";
 import { saveToken } from "../../services/token";
+import Avatar from "../../components/avatar";
 
 
 export function FeedPage() {
@@ -66,6 +67,7 @@ export function FeedPage() {
 	return (
 		<>
 			<h2>Posts</h2>
+			<Avatar/>
 			<CreatePostForm
 				token={localStorage.getItem("token")}
 				onPostCreated={fetchPosts}

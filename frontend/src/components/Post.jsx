@@ -4,6 +4,8 @@ import LikePostButton from "./LikePostButton";
 
 import EditPostForm from "./EditPostForm";
 
+import Avatar from "./avatar";
+
 
 // props: post
 import CommentList from "./CommentList";
@@ -38,6 +40,7 @@ function Post(props) {
 	return (
 		<>
 			<article key={props.post._id}>
+				<Avatar/>
 				<p>{props.post.user?.username}</p>
 				{/* if user has clicked edit button, edit input box appears, otherwise the message is shown*/}
 				{isEditing ? (
