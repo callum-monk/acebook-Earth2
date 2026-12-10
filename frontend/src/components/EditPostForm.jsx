@@ -42,7 +42,7 @@ const EditPostForm = (props) => {
                 localStorage.setItem("token", response.token);
             }
             props.setImageUrl(null)
-            props.onEdited();
+            await props.onEdited();
         } catch (error) {
             setErrorMessage("Unable to delete image");
             console.log(error);
@@ -59,7 +59,7 @@ const EditPostForm = (props) => {
 		/>
         {errorMessage && <p>{ errorMessage }</p>}
     <button type="submit">Save changes</button>
-    {props.post.img && (<button onClick={handleImageDelete}>Delete image</button>)}
+    {props.post.img && (<button type="button" onClick={handleImageDelete}>Delete image</button>)}
     <button type="button" onClick={handleCancel}>Cancel</button>   
     </form>
 );

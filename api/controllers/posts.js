@@ -170,7 +170,7 @@ async function getPostImage(req, res)  {
 		return res.status(404).json({ message: "Image not found"});
 	}
 
-	res.set("Content-Type", post.img.data.contentType);
+	res.set("Content-Type", post.img.contentType);
 	res.send(post.img.data);
 }
 

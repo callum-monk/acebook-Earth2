@@ -17,7 +17,7 @@ export function FeedPage() {
 			return;
 		}
 
-		getPosts(token)
+		return getPosts(token)
 			.then((data) => {
 				localStorage.setItem("token", data.token);
 				setPosts(data.posts);
