@@ -61,7 +61,7 @@ A social media platform for environmental friendly users
 
 #### 🚀 Online
 
-Acebook is deployed on Render on - https://acebook-frontend-opy1.onrender.com/ 
+Acebook is deployed on Render: https://acebook-frontend-opy1.onrender.com/ 
 
 
 #### 🛠️ Locally on your machine
@@ -104,7 +104,7 @@ Acebook is deployed on Render on - https://acebook-frontend-opy1.onrender.com/
    cd frontend
    npm run dev
    ```
-8. Navigate to `http://localhost:5173`, sign up and create your fist post!
+8. Navigate to `http://localhost:5173`, sign up and create your first post!
 
 
 ### 🌱 Future Features
