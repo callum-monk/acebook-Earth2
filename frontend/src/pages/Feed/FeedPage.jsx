@@ -19,7 +19,7 @@ export function FeedPage() {
 			return;
 		}
 
-		getPosts(token)
+		return getPosts(token)
 			.then((data) => {
 				saveToken(data.token); 
 				setPosts(data.posts);
@@ -72,7 +72,7 @@ export function FeedPage() {
 			/>
 			<div className="feed" role="feed">
 				{posts.map((post) => (
-					<Post post={post} onLiked={fetchPosts} key={post._id} userId={userId} onDeleted={fetchPosts}/>
+					<Post post={post} onLiked={fetchPosts} key={post._id} userId={userId} onDeleted={fetchPosts} onEdited={fetchPosts}/>
 				))}
 			</div>
 		</>

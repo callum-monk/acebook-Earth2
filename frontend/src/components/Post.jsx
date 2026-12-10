@@ -1,11 +1,13 @@
-import { useState } from "react";
+import{ useState, useEffect } from "react";
 import DeletePostButton from "./DeletePostButton";
 import LikePostButton from "./LikePostButton";
+import { getPostImage } from "../services/posts";
 import { Link } from "react-router";
 import EditPostForm from "./EditPostForm";
 
 // props: post
 import CommentList from "./CommentList";
+
 
 function Post(props) {
   // This is giving true or false if the likes array has the current user ID inside of it, then we pass it as a prop to the likeButton to determine what to display based on this and which text/ functionality the button should have
@@ -33,6 +35,35 @@ function Post(props) {
   const [isEditing, setIsEditing] = useState(false);
   const [message, setMessage] = useState(props.post.message);
 
+	const [imageUrl, setImageUrl] = useState(null);
+
+	useEffect(() => {
+		let objectUrl; 
+
+		const fetchImage = async () => {
+			try {
+				const token = localStorage.getItem("token");
+				const imageBlob = await getPostImage(props.post._id, token)
+				console.log(imageBlob)
+				objectUrl = URL.createObjectURL(imageBlob);
+				setImageUrl(objectUrl);
+			} catch (error) {
+				console.error(error)
+			}
+		};
+		if (props.post.img?.contentType) {
+			fetchImage();
+		}
+
+		return () => {
+			if (objectUrl) {
+				URL.revokeObjectURL(objectUrl);
+			}
+		};
+	}, [props.post._id, props.post.img?.contentType])
+
+	let isOwner = false;
+  
   return (
     <>
       <article>
@@ -46,15 +77,23 @@ function Post(props) {
 
         {isEditing ? (
           <EditPostForm
-            post={props.post}
-            postId={props.post._id}
-            message={message}
-            setMessage={setMessage}
-            setIsEditing={setIsEditing}
-          />
-        ) : (
+					post={props.post}
+					postId={props.post._id}
+					message={message}
+					setMessage={setMessage}
+					setIsEditing={setIsEditing}
+					setImageUrl={setImageUrl}
+					onEdited={props.onEdited}/>
+			) : (
           <p>{message}</p>
         )}
+        
+        {imageUrl && (
+				<img
+					src={imageUrl}
+					alt="Post attachment"
+				/>
+			)}
 
         <p>{formatDate(props.post.createdAt)}</p>
         <p>Likes: {props.post.likes?.length ?? 0}</p>
@@ -76,7 +115,6 @@ function Post(props) {
           />
         )}
       </article>
-
       <CommentList post_id={props.post._id} />
     </>
   );

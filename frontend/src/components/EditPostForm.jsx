@@ -1,4 +1,4 @@
-import { editPost } from "../services/posts";
+import { editPost, deleteImage } from "../services/posts";
 import { useState } from "react";
 import { saveToken } from "../services/token";
 
@@ -26,9 +26,26 @@ const EditPostForm = (props) => {
                     saveToken(response.token);
 			}
             props.setIsEditing(false)
-            // Could add an onEdit to fetchposts() here but I think WebSocket will handle this
+            props.onEdited();
         } catch (error) {
             setErrorMessage("Unable to edit post"); 
+            console.log(error);
+            return;
+        }
+    }
+
+    const handleImageDelete = async (event) => {
+        event.preventDefault();
+        try {
+            const token = localStorage.getItem("token");
+            const response = await deleteImage(props.postId, token);
+            if (response.token) {
+                localStorage.setItem("token", response.token);
+            }
+            props.setImageUrl(null)
+            await props.onEdited();
+        } catch (error) {
+            setErrorMessage("Unable to delete image");
             console.log(error);
             return;
         }
@@ -43,6 +60,7 @@ const EditPostForm = (props) => {
 		/>
         {errorMessage && <p>{ errorMessage }</p>}
     <button type="submit">Save changes</button>
+    {props.post.img && (<button type="button" onClick={handleImageDelete}>Delete image</button>)}
     <button type="button" onClick={handleCancel}>Cancel</button>   
     </form>
 );

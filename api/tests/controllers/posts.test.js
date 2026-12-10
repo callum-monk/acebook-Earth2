@@ -70,6 +70,21 @@ describe("/posts", () => {
       expect(posts.length).toEqual(1);
       expect(posts[0].message).toEqual("Hello World!!");
     });
+    test("creates a post with an image", async () => {
+      await request(app)
+        .post("/posts")
+        .set("Authorization", `Bearer ${token}`)
+        .field( "message", "Hello World!!" )
+        .attach("image", Buffer.from("fake image content"), {
+          filename: "test.png",
+          contentType: "image/png",
+        });
+
+      const posts = await Post.find();
+      expect(posts.length).toEqual(1);
+      expect(posts[0].message).toEqual("Hello World!!");
+      expect(posts[0].img.contentType).toEqual("image/png");
+    });
 
     test("returns a new token", async () => {
       const testApp = request(app);
@@ -295,5 +310,55 @@ describe("/posts", () => {
       expect(unchangedPost.message).toEqual("howdy!");
     })
   });
+  test("retrieves an image from a post", async () => {
+    const post = new Post({
+      message: "Hello World!",
+      user: user._id,
+      img: {
+        data: Buffer.from("fake image content"),
+        contentType: "image/png",
+      },
+    });
+    await post.save();
+
+    const response = await request(app)
+      .get(`/posts/${post._id}/image`)
+      .set("Authorization", `Bearer ${token}`);
+
+    expect(response.status).toEqual(200);
+    expect(response.headers["content-type"]).toContain("image/png");
+  });
+  test("returns an error when a post has no image", async () => {
+  const post = new Post({ message: "Hello World!", user: user._id });
+  await post.save();
+
+  const response = await request(app)
+    .get(`/posts/${post._id}/image`)
+    .set("Authorization", `Bearer ${token}`);
+
+  expect(response.status).toEqual(404);
+});
+test("deletes an image from a post", async () => {
+  const post = new Post({
+    message: "Hello World!",
+    user: user._id,
+    img: {
+      data: Buffer.from("fake image content"),
+      contentType: "image/png",
+    },
+  });
+  await post.save();
+
+  const response = await request(app)
+    .delete(`/posts/${post._id}/image`)
+    .set("Authorization", `Bearer ${token}`);
+
+  expect(response.status).toEqual(200);
+
+  const updatedPost = await Post.findById(post._id);
+  expect(updatedPost).not.toBeNull();
+  expect(updatedPost.img.data).toBeUndefined();
+  expect(updatedPost.img.contentType).toBeUndefined();
+});
 });
 

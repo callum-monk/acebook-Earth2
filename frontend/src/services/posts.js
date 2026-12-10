@@ -20,14 +20,21 @@ export async function getPosts(token) {
 	return data;
 }
 
-export async function createPost(message, token) {
+export async function createPost(message, image, token) {
+	const formData = new FormData();
+
+	formData.append("message", message);
+
+	if (image) {
+		formData.append("image", image)
+	};
+
 	const response = await fetch(`${BACKEND_URL}/posts`, {
 		method: "POST",
 		headers: {
-			"Content-Type": "application/json",
 			Authorization: `Bearer ${token}`,
 		},
-		body: JSON.stringify({ message: message }),
+		body: formData,
 	});
 	if (!response.ok) {
 		handleExpiredToken(response);
@@ -95,3 +102,31 @@ export async function deletePost(postId, token) {
 	}
 	return response.json();
 }
+
+export async function getPostImage(postId, token) {
+	const response = await fetch(`${BACKEND_URL}/posts/${postId}/image`, {
+		method: "GET", 
+		headers: {
+			Authorization: `Bearer ${token}`,
+		},
+	});
+	if (!response.ok) {
+		throw new Error("Unable to get image");
+}
+// response.blob() converts the response into a format the browser can work with as a file.
+	return response.blob();
+}
+
+export async function deleteImage(postId, token) {
+	const response = await fetch(`${BACKEND_URL}/posts/${postId}/image`, {
+		method: "DELETE",
+		headers: {
+			Authorization: `Bearer ${token}`,
+		},
+	});
+	if (!response.ok) {
+		throw new Error("Unable to delete image");
+	}
+	return response.json();
+}
+
