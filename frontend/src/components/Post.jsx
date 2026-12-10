@@ -7,6 +7,7 @@ import EditPostForm from "./EditPostForm";
 
 // props: post
 import CommentList from "./CommentList";
+import Avatar from "./avatar";
 
 
 function Post(props) {
@@ -62,11 +63,12 @@ function Post(props) {
 		};
 	}, [props.post._id, props.post.img?.contentType])
 
-	let isOwner = false;
+	// let isOwner = false;
   
   return (
     <>
       <article>
+        <Avatar/>
         <p>
           {props.post.user && (
             <Link to={`/users/${props.post.user._id}`}>

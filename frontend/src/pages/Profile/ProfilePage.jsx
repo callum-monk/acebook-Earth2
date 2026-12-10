@@ -3,6 +3,7 @@ import { useEffect, useState, useCallback } from "react";
 import { getProfile } from "../../services/profile";
 import { saveToken } from "../../services/token";
 import Post from "../../components/Post";
+import Avatar from "../../components/avatar";
 
 export function ProfilePage() {
   const { userId } = useParams(); // Read userId from URL
@@ -31,7 +32,7 @@ export function ProfilePage() {
 
   return (
     <main>
-      <h1>{profile.user.username}</h1>
+      <h1><Avatar/> {profile.user.username}</h1>
       {/* Render all of users posts */}
       {/* Ternary expression condition ? valueIfTrue : valueIfFalse */}
       {profile.posts.length === 0 ? (
