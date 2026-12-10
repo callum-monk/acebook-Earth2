@@ -1,3 +1,4 @@
+import { handleExpiredToken } from "./token";
 // docs: https://vite.dev/guide/env-and-mode.html
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
@@ -11,6 +12,7 @@ export async function getPosts(token) {
 	const response = await fetch(`${BACKEND_URL}/posts`, requestOptions);
 
 	if (response.status !== 200) {
+		handleExpiredToken(response);
 		throw new Error("Unable to fetch posts");
 	}
 
@@ -28,7 +30,24 @@ export async function createPost(message, token) {
 		body: JSON.stringify({ message: message }),
 	});
 	if (!response.ok) {
+		handleExpiredToken(response);
 		throw new Error("Unable to create post");
+	}
+	return response.json();
+}
+
+export async function editPost(postId, message, token) {
+	const response = await fetch(`${BACKEND_URL}/posts/${postId}/edit`, {
+		method: "POST",
+		headers: {
+			"Content-Type": "application/json",
+			Authorization: `Bearer ${token}`,
+		},
+		body: JSON.stringify({ message: message }),
+	});
+	if (!response.ok) {
+		handleExpiredToken(response);
+		throw new Error("Unable to edit post");
 	}
 	return response.json();
 }
@@ -42,6 +61,7 @@ export async function likePost(postId, token) {
 		// No body because URL (postID) and the header (token), already give us what we need for the likes
 	});
 	if (!response.ok) {
+		handleExpiredToken(response);
 		throw new Error("Unable to like post");
 	}
 	return response.json();
@@ -56,7 +76,22 @@ export async function unlikePost(postId, token) {
 		// No body because URL (postID) and the header (token), already give us what we need for the likes
 	});
 	if (!response.ok) {
+		handleExpiredToken(response);
 		throw new Error("Unable to unlike post");
+	}
+	return response.json();
+}
+
+export async function deletePost(postId, token) {
+	const response = await fetch(`${BACKEND_URL}/posts/${postId}`, {
+		method: "DELETE",
+		headers: {
+			Authorization: `Bearer ${token}`,
+		},
+	});
+	if (!response.ok) {
+		handleExpiredToken(response);
+		throw new Error("Unable to delete post");
 	}
 	return response.json();
 }

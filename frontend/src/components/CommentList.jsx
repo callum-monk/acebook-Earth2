@@ -1,34 +1,54 @@
 import { getComments } from "../services/comments";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router";
 import Comment from "./Comment";
 import { CreateCommentForm } from "./CreateCommentForm";
+import { socket } from "../services/socket";
+import { saveToken } from "../services/token";
 
 function CommentList(props) {
-  const [refreshKey, setRefreshKey] = useState(0);
+  // refresh key logiv replaced with Socket.IO
+  // const [setRefreshKey] = useState(0);
   const [comments, setComments] = useState([]);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    const fetchComments = () => {
-      const token = localStorage.getItem("token");
-      if (!token) {
+// reusable function to fetch comments
+  const fetchComments = useCallback(() => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
         navigate("/login");
         return;
-      }
-      getComments(props.post_id, token)
+    }
+
+    getComments(props.post_id, token)
         .then((data) => {
           console.log(data);
-          localStorage.setItem("token", data.token);
+          saveToken(data.token);
           setComments(data.comment);
         })
         .catch((err) => {
           console.error(err);
           // navigate("/login");
         });
-    };
+  }, [props.post_id, navigate])
+
+  // fetch comments when the component loads
+  useEffect(() => {
     fetchComments();
-  }, [props.post_id, navigate, refreshKey]);
+  }, [fetchComments]);
+
+  // listen for events
+  useEffect(() => {
+      socket.on("postsUpdated", fetchComments);
+      socket.on("connect", fetchComments);
+
+      // remove listeners when socket disconnects
+      return () => {
+          socket.off("postsUpdated", fetchComments);
+          socket.off("connect", fetchComments);
+      };
+  }, [fetchComments]);
 
   return (
     <div className="comment-list">
@@ -38,7 +58,8 @@ function CommentList(props) {
       <CreateCommentForm
         token={localStorage.getItem("token")}
         post_id={props.post_id}
-        onCommentCreated={() => setRefreshKey((key) => key + 1)}
+        onCommentCreated={fetchComments}
+        // onCommentCreated={() => setRefreshKey((key) => key + 1)}
       />
     </div>
   );

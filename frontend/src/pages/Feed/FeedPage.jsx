@@ -4,6 +4,8 @@ import { CreatePostForm } from "../../components/CreatePostForm";
 import { getPosts } from "../../services/posts";
 import Post from "../../components/Post";
 import { socket } from "../../services/socket";
+import { saveToken } from "../../services/token";
+
 
 export function FeedPage() {
 	const [posts, setPosts] = useState([]);
@@ -19,7 +21,7 @@ export function FeedPage() {
 
 		getPosts(token)
 			.then((data) => {
-				localStorage.setItem("token", data.token);
+				saveToken(data.token); 
 				setPosts(data.posts);
 				setUserId(data.userId);
 			})
@@ -70,7 +72,7 @@ export function FeedPage() {
 			/>
 			<div className="feed" role="feed">
 				{posts.map((post) => (
-					<Post post={post} onLiked={fetchPosts} key={post._id} userId={userId} />
+					<Post post={post} onLiked={fetchPosts} key={post._id} userId={userId} onDeleted={fetchPosts}/>
 				))}
 			</div>
 		</>

@@ -5,7 +5,9 @@ const { isObjectIdOrHexString } = require("mongoose");
 const notifyPostsUpdated = require("../utils/notifyPostsUpdated");
 
 async function getAllPosts(req, res) {
-	const posts = await Post.find().populate("user", "username").sort({createdAt: -1, _id: -1});
+	const posts = await Post.find()
+		.populate("user", "username")
+		.sort({ createdAt: -1, _id: -1 });
 	const token = generateToken(req.user_id);
 	// For LIKE?UNLIKE - make sure the posts output the uderID as well
 	// This will be so we can check if the post has been liked by the current user
@@ -15,16 +17,50 @@ async function getAllPosts(req, res) {
 }
 
 async function createPost(req, res) {
-  const post = new Post({
-    message: req.body.message,
-    user: req.user_id
-  });
-  await post.save();
+	const post = new Post({
+		message: req.body.message,
+		user: req.user_id,
+	});
+	await post.save();
 
   	notifyPostsUpdated(req);
 
 	const newToken = generateToken(req.user_id);
 	res.status(201).json({ message: "Post created", token: newToken });
+}
+
+// Function for editing posts
+async function editPost(req, res) {
+	const postId = req.params.id;
+	const newMessage = req.body.message
+	const newToken = generateToken(req.user_id);
+	try{
+		const post = await Post.findById(postId);
+
+		// Returns error if post doesn't exist / postId doesn't match a post
+		if (!post) {
+			return res.status(404).json({message: "Unable to find post"});
+		}
+
+		// Returns error if userId doesn't match the original post's userId
+		if (post.user.toString() !== req.user_id) {
+			return res.status(403).json({message: "Not authorised to edit this post"});
+		}
+
+		// Returns error if newMessage is empty
+		if (!newMessage || !newMessage.trim()) {
+			return res.status(400).json({message: "Message is required"});
+		}
+
+		post.message = newMessage;
+		await post.save();
+
+		res.status(200).json({ message: "Post edited", post: post, token: newToken });
+
+	} catch(err) {
+		console.error(err);
+		res.status(500).json({ message: "Unable to edit post" });
+		}
 }
 
 // 3. Create the function for handling likes
@@ -91,12 +127,40 @@ async function unlikePost(req, res) {
 	return res.status(200).json({ message: "Post unliked", token: newToken });
 }
 
+async function deletePost(req, res) {
+	// We get the post id so we know which post to send the DELTE request to
+	const postId = req.params.id;
+	// Get the userId to make sure we can only delete our own posts
+	const userId = req.user_id;
+
+	// doing the check again to ensure the post is valid
+	if (!isObjectIdOrHexString(postId)) {
+		return res.status(400).json({ message: "Invalid post ID" });
+	}
+
+	const deletedPost = await Post.findOneAndDelete({
+		_id: postId,
+		user: userId,
+	});
+
+	if (deletedPost === null) {
+		return res.status(404).json({ message: "Post not found" });
+	}
+
+	const newToken = generateToken(userId);
+
+	return res.status(200).json({ message: "Post deleted", token: newToken });
+}
+
 const PostsController = {
 	getAllPosts: getAllPosts,
 	createPost: createPost,
 	// 4. Added likePost here to be exported from the controller
 	likePost: likePost,
 	unlikePost: unlikePost,
+
+	editPost: editPost,
+	deletePost: deletePost,
 };
 
 module.exports = PostsController;

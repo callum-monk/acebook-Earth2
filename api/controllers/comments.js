@@ -1,8 +1,9 @@
 const Comment = require("../models/comment");
 const { generateToken } = require("../lib/token");
+const notifyPostsUpdated = require("../utils/notifyPostsUpdated");
 
 async function getComments(req, res) {
-  const comments = await Comment.find({ post: req.params.postId });
+  const comments = await Comment.find({ post: req.params.postId }).populate("commenter", "username");
   const token = generateToken(req.user_id);
   res.status(200).json({ comment: comments, token: token });
 }
@@ -15,6 +16,11 @@ async function createComment(req, res) {
   });
 
   await comment.save();
+
+  await comment.populate("commenter", "username")
+
+  	notifyPostsUpdated(req);
+
   const token = generateToken(req.user_id);
   res.status(201).json({ comment, token });
 }
