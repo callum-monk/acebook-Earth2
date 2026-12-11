@@ -1,4 +1,4 @@
-## Earthbook 
+## 🌍 Earthbook 
 
 
 A social media platform for environmental friendly users
@@ -9,9 +9,8 @@ A social media platform for environmental friendly users
 - [Highlights](#-highlights)
 - [Overview](#-overview)
 - [Team Members](#-team-members)
-- [Purpose of Earthbook](#-purpose-of-earthbook)
 - [Tech Stack](#-tech-stack)
-- [How to Use Earthbook](#️-how-to-use-earthbook)
+- [How to Use Earthbook](#-how-to-use-earthbook)
 - [Future Features](#-future-features)
 
 
@@ -44,6 +43,7 @@ A social media platform for environmental friendly users
 
 
 
+
 #### 💻 Tech stack
 
 ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
@@ -53,6 +53,8 @@ A social media platform for environmental friendly users
 ![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white)
 ![Testing-Library](https://img.shields.io/badge/TestingLibrary-%23E33332.svg?style=for-the-badge&logo=testing-library&logoColor=white)
 ![Vitest](https://img.shields.io/badge/Vitest-%23252529.svg?style=for-the-badge&logo=vitest&logoColor=FCC72B)
+
+
 
 
 
@@ -67,9 +69,9 @@ Earthbook is deployed on Render: https://acebook-frontend-opy1.onrender.com/
 #### 🛠️ Locally on your machine
 
 
-##### Prerequisites
-- [Node.js](https://nodejs.org/en/download) (version 26 or higher)
-- [MongoDB Community Edition](https://www.mongodb.com/docs/manual/administration/install-community/), installed and running
+> ##### Prerequisites
+> - [Node.js](https://nodejs.org/en/download) (version 26 or >higher)
+> - [MongoDB Community Edition](https://www.mongodb.com/docs/manual/administration/install-community/), installed and running
 
 1. Clone the repository into your desired folder 
    ```
