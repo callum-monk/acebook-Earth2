@@ -21,27 +21,32 @@ const DeletePostButton = (props) => {
 		}
 	};
 	return (
-		<div>
-
+		<div className="delete-post-component">
 			<button
 				type="button"
 				onClick={() => deleteDialogRef.current.showModal()}
+				className="delete-post-button"
 			>
 				Delete Post
 			</button>
 
-			<dialog ref={deleteDialogRef} aria-label="Confirm post deletion">
+			<dialog
+				ref={deleteDialogRef}
+				aria-label="Confirm post deletion"
+				className="delete-post-dialogue"
+			>
 				<h2>Delete this post?</h2>
 				<p>This cannot be undone.</p>
+				<div className="delete-dialog-actions">
+					<button onClick={confirmDelete}>Delete Post</button>
 
-				<button onClick={confirmDelete}>Delete Post</button>
-				<br />
-				<button
-					type="button"
-					onClick={() => deleteDialogRef.current.close()}
-				>
-					Cancel
-				</button>
+					<button
+						type="button"
+						onClick={() => deleteDialogRef.current.close()}
+					>
+						Cancel
+					</button>
+				</div>
 			</dialog>
 		</div>
 	);

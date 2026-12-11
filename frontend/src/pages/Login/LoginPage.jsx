@@ -34,7 +34,7 @@ export function LoginPage() {
 	}
 
 	return (
-		<>
+		<div className="login-page">
 			<h2>Login</h2>
 			<form onSubmit={handleSubmit}>
 				<label htmlFor="email">Email:</label>
@@ -59,6 +59,6 @@ export function LoginPage() {
 				/>
 				{errorMessage && <p className="errorMessage">{errorMessage}</p>}
 			</form>
-		</>
+		</div>
 	);
 }

@@ -36,7 +36,7 @@ export function SignupPage() {
 	}
 
 	return (
-		<>
+		<div className="sign-up-page">
 			<h2>Signup</h2>
 			<form onSubmit={handleSubmit}>
 				<label htmlFor="username">Username:</label>
@@ -69,6 +69,6 @@ export function SignupPage() {
 				/>
 				{errorMessage && <p className="errorMessage">{errorMessage}</p>}
 			</form>
-		</>
+		</div>
 	);
 }

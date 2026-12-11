@@ -1,15 +1,20 @@
 :root {
 	font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+	--dark-green: #2f5753;
+	--middle-green: #3b7d4f;
+	--light-green: #63ab3f;
+	--dark-gray: #283540;
+	--color-page-background: #f7f7f7;
 }
 
 a {
 	font-weight: 500;
-	color: #646cff;
-	text-decoration: inherit;
+	color: var(--dark-gray);
+	text-decoration: none;
 }
 
 a:hover {
-	color: #535bf2;
+	color: var(--middle-green);
 }
 
 body {
@@ -24,9 +29,33 @@ h1 {
 	line-height: 1.1;
 }
 
-.nav {
-	display: flex;
-	justify-content: space-around;
-	align-items: center;
-	background-color: antiquewhite;
+/* share the same outline across buttons and text boxes */
+button,
+input::file-selector-button,
+textarea {
+	box-sizing: border-box;
+	border: 1px solid currentColor;
+	border-radius: 0.35rem;
+	background: transparent;
+	color: inherit;
+}
+
+/* let the file picker inherit the page font before styling its button */
+input[type="file"],
+button,
+input::file-selector-button,
+textarea {
+	font: inherit;
+	line-height: 1.25;
+}
+
+button,
+input::file-selector-button {
+	min-height: 2.25rem;
+	padding: 0.4rem 0.65rem;
+	cursor: pointer;
+}
+
+textarea {
+	padding: 0.4rem 0.65rem;
 }

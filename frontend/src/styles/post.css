@@ -1,0 +1,207 @@
+.post {
+	/* keep the olive palette local while we try it on post cards */
+	--post-paper: #f8f7f3;
+	--post-olive: #4a5d23;
+	--post-discussion: #e8eadf;
+	--post-border: #cecfc3;
+
+	box-sizing: border-box;
+	width: calc(100% - 2rem);
+	max-width: 44rem;
+	min-width: 0;
+	border: 1px solid var(--post-border);
+	border-radius: 0.5rem;
+	background-color: var(--post-paper);
+	overflow: clip;
+	overflow-wrap: anywhere;
+
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	margin: 1rem auto;
+}
+
+/* add a little more space between cards in the feed */
+.feed > .post + .post {
+	margin-top: 1.5rem;
+}
+
+.username,
+.date-time-stamp {
+	margin: auto;
+	margin-left: 0%;
+}
+
+.date-time-stamp {
+	font-size: smaller;
+	opacity: 60%;
+}
+
+.post .username {
+	font-size: 1.0625rem;
+}
+
+.post .username a {
+	font-weight: 700;
+}
+
+.username-datetime {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	/* margin: 0.5rem; */
+	/* border-radius: 0.35rem; */
+	align-self: stretch;
+	padding: 0.75rem;
+	background-color: var(--post-discussion);
+	gap: 0.3rem;
+}
+
+.post-message {
+	text-align: start;
+	font-size: 1.125rem;
+	line-height: 1.5;
+	padding: 1rem;
+	margin: 0;
+	align-self: stretch;
+}
+
+.post > img {
+	/* let tall photos scale down without cropping or adding side bars */
+	align-self: flex-start;
+	max-width: calc(100% - 2rem);
+	max-height: min(24rem, 60vh);
+	width: auto;
+	height: auto;
+	border-radius: 0.35rem;
+	margin: 1rem 0 0 1rem;
+}
+
+.post-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	align-self: stretch;
+	/* inset the divider and match the space below the post text */
+	margin-inline: 1rem;
+	border-top: 1px solid var(--post-border);
+	padding: 1rem 0;
+	text-align: start;
+}
+
+.post-buttons .likes-count {
+	margin: 0;
+}
+
+.post-owner-actions {
+	/* let edit and delete move to the next line together */
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.post .like-post-button > button,
+.post .create-comment > button {
+	background-color: var(--post-olive);
+	border-color: var(--post-olive);
+	color: white;
+}
+
+.post .comment-list {
+	/* give the discussion its own surface below the post */
+	align-self: stretch;
+	min-width: 0;
+	/* margin: 0 0.5rem 0.5rem; */
+	padding: 0.75rem;
+	/* border-radius: 0.35rem; */
+	background-color: var(--post-discussion);
+	text-align: start;
+}
+
+.post .comments-heading {
+	/* keep the panel padding and remove the heading's default top margin */
+	margin: 0 0 0.5rem;
+	border-bottom: 1px solid var(--post-border);
+	padding-bottom: 0.5rem;
+	font-size: 1rem;
+	font-weight: 600;
+	color: var(--post-olive);
+}
+
+/* scroll long threads without moving the comment form */
+.post .comment-thread {
+	max-height: 16rem;
+	overflow-y: auto;
+}
+
+.post .comment-author {
+	margin: 0 0 0.2rem;
+	font-size: 1rem;
+	font-weight: 600;
+}
+
+.post .comment-message {
+	margin: 0;
+	color: #3f473c;
+	line-height: 1.5;
+}
+
+.post .comment {
+	margin-bottom: 0.5rem;
+	border-bottom: 1px solid var(--post-border);
+	padding-bottom: 0.5rem;
+}
+
+.post .create-comment {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.5rem;
+}
+
+.post .create-comment textarea {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	resize: vertical;
+	background-color: var(--post-paper);
+	border-color: #cecfc3;
+}
+
+/* match the dialog to the post card */
+.delete-post-dialogue {
+	box-sizing: border-box;
+	width: min(22rem, calc(100% - 2rem));
+	padding: 1.25rem;
+	border: 1px solid var(--post-border);
+	border-radius: 0.5rem;
+	background-color: var(--post-paper);
+	text-align: start;
+}
+
+.delete-post-dialogue h2 {
+	margin: 0 0 0.5rem;
+}
+
+.delete-post-dialogue p {
+	margin: 0 0 1rem;
+}
+
+/* keep the buttons side by side when there is room */
+.delete-dialog-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.confirm-delete-button {
+	background-color: #a0522c;
+	border-color: #a0522c;
+	color: white;
+}
+
+/* dim the feed behind the dialog */
+.delete-post-dialogue::backdrop {
+	background-color: rgb(0 0 0 / 45%);
+}

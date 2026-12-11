@@ -1,5 +1,6 @@
 import LogoutButton from "../LogoutButton";
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
+import "../../styles/navbar.css";
 
 const NavBar = (props) => {
 	return (
@@ -9,13 +10,13 @@ const NavBar = (props) => {
 			</h3>
 			{props.isLoggedIn ? (
 				<>
-					<Link to="/posts">Feed</Link>
+					<NavLink to="/posts">Feed</NavLink>
 					<LogoutButton setIsLoggedIn={props.setIsLoggedIn} />
 				</>
 			) : (
 				<>
-					<Link to="/signup">Sign Up</Link>
-					<Link to="/login">Log In</Link>
+					<NavLink to="/signup">Sign Up</NavLink>
+					<NavLink to="/login">Log In</NavLink>
 				</>
 			)}
 		</nav>

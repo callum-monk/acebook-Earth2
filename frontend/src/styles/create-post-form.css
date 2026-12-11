@@ -1,0 +1,41 @@
+/* line up the form with the post cards */
+.create-post-form {
+	box-sizing: border-box;
+	width: calc(100% - 2rem);
+	max-width: 44rem;
+	margin: 1.5rem auto;
+	padding: 1rem;
+	border: 1px solid #cecfc3;
+	border-radius: 0.5rem;
+	background-color: #f8f7f3;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.5rem;
+	text-align: start;
+}
+
+.create-post-form label[for="message"] {
+	font-size: 1.125rem;
+	font-weight: 700;
+}
+
+.create-post-form textarea {
+	background-color: white;
+	border-color: #cecfc3;
+	width: 100%;
+	min-height: 5rem;
+	resize: vertical;
+	margin-bottom: 0.5rem;
+}
+
+.create-post-form input[type="file"] {
+	max-width: 100%;
+}
+
+.create-post-form button[type="submit"] {
+	margin-top: 0.5rem;
+	background-color: #4a5d23;
+	border-color: #4a5d23;
+	color: white;
+}
