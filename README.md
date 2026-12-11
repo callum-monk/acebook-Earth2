@@ -109,6 +109,6 @@ Earthbook is deployed on Render: https://acebook-frontend-opy1.onrender.com/
 
 ## 🌱 Future Features
 
-
-- Users to be able to choose and edit their own profile picture
-- Ability to follow and unfollow other users
+- Users to be able to follow/unfollow other users
+- Show followed users' posts at the top of the user's feed page
+- Show follower count on users' profile page
