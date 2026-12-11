@@ -6,3 +6,26 @@
 a {
 	text-decoration: none;
 }
+
+/* give the profile name the same title bar as the feed */
+.profile-page > h1,
+.feed-page > h2 {
+	box-sizing: border-box;
+	width: calc(100% - 2rem);
+	max-width: 44rem;
+	margin: 1.5rem auto 1rem;
+	padding: 0.5rem 1rem;
+	border: 1px solid var(--sky-border);
+	border-radius: 0.2rem;
+	background: var(--sky-title);
+	box-shadow: var(--sky-shadow);
+	font-size: 1.25rem;
+	text-align: start;
+	overflow-wrap: anywhere;
+}
+
+.profile-page > h1 {
+	padding-block: 0.75rem;
+	font-size: clamp(1.5rem, 4vw, 2rem);
+	text-align: center;
+}

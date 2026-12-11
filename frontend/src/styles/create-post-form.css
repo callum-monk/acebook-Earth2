@@ -5,9 +5,10 @@
 	max-width: 44rem;
 	margin: 1.5rem auto;
 	padding: 1rem;
-	border: 1px solid #cecfc3;
-	border-radius: 0.5rem;
-	background-color: #f8f7f3;
+	border: 1px solid var(--sky-border);
+	border-radius: 0.2rem;
+	box-shadow: var(--sky-shadow);
+	background-color: var(--sky-panel);
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
@@ -18,11 +19,16 @@
 .create-post-form label[for="message"] {
 	font-size: 1.125rem;
 	font-weight: 700;
+	align-self: stretch;
+	margin: -1rem -1rem 0.25rem;
+	padding: 0.5rem 1rem;
+	background: var(--sky-title);
+	border-bottom: 1px solid var(--sky-border);
 }
 
 .create-post-form textarea {
 	background-color: white;
-	border-color: #cecfc3;
+	border-color: var(--sky-border);
 	width: 100%;
 	min-height: 5rem;
 	resize: vertical;
@@ -35,7 +41,5 @@
 
 .create-post-form button[type="submit"] {
 	margin-top: 0.5rem;
-	background-color: #4a5d23;
-	border-color: #4a5d23;
-	color: white;
+	align-self: flex-end;
 }

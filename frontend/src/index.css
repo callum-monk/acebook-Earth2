@@ -1,10 +1,19 @@
 :root {
-	font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-	--dark-green: #2f5753;
-	--middle-green: #3b7d4f;
-	--light-green: #63ab3f;
-	--dark-gray: #283540;
-	--color-page-background: #f7f7f7;
+	font-family: Tahoma, Verdana, system-ui, sans-serif;
+	/* share the glass colours across the feed and profile */
+	--sky-text: #142c55;
+	--sky-link: #173f83;
+	--sky-border: #6f96cb;
+	--sky-panel: #f1f7ff;
+	--sky-inset: #e1edfc;
+	--sky-title: linear-gradient(180deg, #e8faff 0%, #b4dcfc 43%, #82baf2 50%, #b0dafa 100%);
+	--sky-button: linear-gradient(180deg, #fff 0%, #eff4fa 48%, #ccd9ea 52%, #edf4fd 100%);
+	--sky-shadow: 0 1px 3px rgb(32 70 127 / 24%), inset 0 0 0 1px white;
+	--dark-green: #244473;
+	--middle-green: var(--sky-link);
+	--light-green: #b5dafa;
+	--dark-gray: var(--sky-text);
+	--color-page-background: #bcdcf7;
 }
 
 a {
@@ -22,6 +31,8 @@ body {
 	display: flex;
 	min-width: 320px;
 	min-height: 100vh;
+	color: var(--sky-text);
+	background: var(--color-page-background) url("./assets/sky-glass-background.jpg") center / cover fixed;
 }
 
 h1 {
@@ -34,9 +45,9 @@ button,
 input::file-selector-button,
 textarea {
 	box-sizing: border-box;
-	border: 1px solid currentColor;
-	border-radius: 0.35rem;
-	background: transparent;
+	border: 1px solid var(--sky-border);
+	border-radius: 0.2rem;
+	background: #fff;
 	color: inherit;
 }
 
@@ -51,6 +62,9 @@ textarea {
 
 button,
 input::file-selector-button {
+	background: var(--sky-button);
+	box-shadow: var(--sky-shadow);
+	font-weight: 700;
 	min-height: 2.25rem;
 	padding: 0.4rem 0.65rem;
 	cursor: pointer;
@@ -58,4 +72,19 @@ input::file-selector-button {
 
 textarea {
 	padding: 0.4rem 0.65rem;
+}
+
+button:hover,
+input::file-selector-button:hover {
+	background: var(--sky-title);
+}
+
+button:active,
+input::file-selector-button:active {
+	box-shadow: inset 0 1px 3px rgb(32 70 127 / 35%);
+}
+
+:focus-visible {
+	outline: 2px solid var(--sky-link);
+	outline-offset: 2px;
 }

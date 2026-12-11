@@ -1,20 +1,22 @@
-/* keep the olive bar full width and inset the links on wide screens */
+/* keep the glossy toolbar full width */
 .nav {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.5rem 1.25rem;
 	padding: 0.5rem max(1rem, calc((100% - 72rem) / 2));
-	background-color: #4a5d23;
-	color: #f8f7f3;
+	background: var(--sky-title);
+	color: var(--sky-text);
+	border-bottom: 1px solid var(--sky-border);
+	box-shadow: var(--sky-shadow);
 	text-align: start;
 }
 
 .nav h3 {
 	margin: 0;
 	padding-inline-end: 1.25rem;
-	border-inline-end: 1px solid rgb(248 247 243 / 45%);
-	font-size: 1.125rem;
+	border-inline-end: 1px solid var(--sky-border);
+	font-size: 1.25rem;
 }
 
 .nav a {
@@ -25,11 +27,17 @@
 	font-weight: 700;
 }
 
-/* underline the current page and links when hovered */
-.nav a[aria-current="page"],
-.nav a:hover {
-	text-decoration: underline;
-	text-underline-offset: 0.35em;
+/* highlight the current navigation tab */
+.nav > a {
+	padding: 0.35rem 0.65rem;
+	border: 1px solid transparent;
+	border-radius: 0.2rem;
+}
+
+.nav > a[aria-current="page"],
+.nav > a:hover {
+	background: var(--sky-button);
+	border-color: var(--sky-border);
 }
 
 .nav .logout-button {

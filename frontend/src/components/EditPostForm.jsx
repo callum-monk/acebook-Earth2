@@ -60,15 +60,17 @@ const EditPostForm = (props) => {
 				onChange={(event) => props.setMessage(event.target.value)}
 			/>
 			{errorMessage && <p>{errorMessage}</p>}
-			<button type="submit">Save changes</button>
-			{props.post.img && (
-				<button type="button" onClick={handleImageDelete}>
-					Delete image
+			<div className="edit-post-actions">
+				<button type="submit">Save changes</button>
+				{props.post.img && (
+					<button type="button" onClick={handleImageDelete}>
+						Delete image
+					</button>
+				)}
+				<button type="button" onClick={handleCancel}>
+					Cancel
 				</button>
-			)}
-			<button type="button" onClick={handleCancel}>
-				Cancel
-			</button>
+			</div>
 		</form>
 	);
 };
