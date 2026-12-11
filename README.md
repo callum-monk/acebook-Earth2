@@ -7,10 +7,10 @@ A social media platform for environmental friendly users
 ## 🗂️ Table of Contents
 
 - [Highlights](#-highlights)
-- [Overview](#-overview)
-- [Team Members](#-team-members)
+- [Overview](#overview)
+- [Team Members](#team-members)
 - [Tech Stack](#-tech-stack)
-- [How to Use Earthbook](#-how-to-use-earthbook)
+- [How to Use Earthbook](#how-to-use)
 - [Future Features](#-future-features)
 
 
@@ -26,10 +26,10 @@ A social media platform for environmental friendly users
 - Application automatically logs user out when login token expires after 10 minutes of inactivity
 
 
-
+<a id="overview"></a>
 ## 🗺️ Overview
 
-
+<a id="team-members"></a>
 ### 🧑‍💻👩‍💻 Team members
 
 - [Callum Monk](https://github.com/callum-monk)
@@ -55,7 +55,7 @@ A social media platform for environmental friendly users
 
 
 
-
+<a id="how-to-use"></a>
 ## ▶️ How to use Earthbook
 
 
