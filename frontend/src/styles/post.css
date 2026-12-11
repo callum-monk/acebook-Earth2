@@ -170,6 +170,16 @@
 	gap: 0.5rem;
 }
 
+.like-post-button > button {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+}
+
+.like-post-button .like-icon {
+	flex-shrink: 0;
+}
+
 .post .like-post-button > button,
 .post .create-comment > button {
 	background: var(--garden-title);

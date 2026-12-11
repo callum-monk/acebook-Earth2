@@ -41,9 +41,21 @@ const LikePostButton = (props) => {
 	return (
 		<div className="like-post-button">
 			<button onClick={handleSubmit}>
-				{props.likedByMe
-					? "👎 Unlike"
-					: "👍 Like"}
+				<svg
+					className="like-icon"
+					width="16"
+					height="16"
+					viewBox="0 0 24 24"
+					fill={props.likedByMe ? "currentColor" : "none"}
+					stroke="currentColor"
+					strokeWidth="2"
+					strokeLinejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M5 18V11l7-7h8v8l-7 7H6z" />
+					<path d="m3 21 9-9" fill="none" stroke={props.likedByMe ? "var(--garden-panel)" : "currentColor"} />
+				</svg>
+				{props.likedByMe ? "Unlike" : "Like"}
 			</button>
 		</div>
 	);

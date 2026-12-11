@@ -79,18 +79,18 @@ test("clicking Like and Unlike changes the button and count", async () => {
     </MemoryRouter>,
   );
 
-  const likeButton = await screen.findByRole("button", { name: /👍 Like/ });
+  const likeButton = await screen.findByRole("button", { name: "Like" });
   await user.click(likeButton);
 
   const unlikeButton = await screen.findByRole("button", {
-    name: /👎 Unlike/,
+    name: "Unlike",
   });
   expect(screen.getByText("Likes: 1")).toBeInTheDocument();
 
   await user.click(unlikeButton);
 
   expect(
-    await screen.findByRole("button", { name: /👍 Like/ }),
+    await screen.findByRole("button", { name: "Like" }),
   ).toBeInTheDocument();
   expect(screen.getByText("Likes: 0")).toBeInTheDocument();
 });
@@ -110,7 +110,7 @@ test("shows Like when the only like belongs to someone else", async () => {
   );
 
   expect(
-    await screen.findByRole("button", { name: /👍 Like/ }),
+    await screen.findByRole("button", { name: "Like" }),
   ).toBeInTheDocument();
   expect(screen.getByText("Likes: 1")).toBeInTheDocument();
 });

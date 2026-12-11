@@ -6,7 +6,7 @@ const NavBar = (props) => {
 	return (
 		<nav className="nav">
 			<h3>
-				<Link to="/">Acebook</Link>
+				<Link to="/">EarthBook</Link>
 			</h3>
 			{props.isLoggedIn ? (
 				<>
