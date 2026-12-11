@@ -1,10 +1,11 @@
 const User = require("../models/user");
 const Post = require("../models/post");
-const { generateToken } = require("../lib/token");
 const { isObjectIdOrHexString } = require("mongoose");
+const { generateToken } = require("../lib/token");
 
 async function getProfile(req, res) {
   const userId = req.params.userId;
+  const postId = req.params.id
 
   // If userId is not a valid ObjectId
   if (!isObjectIdOrHexString(userId)) {
