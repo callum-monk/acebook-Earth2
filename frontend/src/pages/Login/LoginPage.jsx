@@ -3,6 +3,7 @@ import { useNavigate, useOutletContext } from "react-router";
 
 import { login } from "../../services/authentication";
 import { saveToken } from "../../services/token";
+import "../../styles/auth-form.css";
 
 export function LoginPage() {
 	const [email, setEmail] = useState("");
@@ -34,7 +35,7 @@ export function LoginPage() {
 	}
 
 	return (
-		<div className="login-page">
+		<div className="login-page auth-panel">
 			<h2>Login</h2>
 			<form onSubmit={handleSubmit}>
 				<label htmlFor="email">Email:</label>

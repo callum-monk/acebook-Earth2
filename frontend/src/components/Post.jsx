@@ -79,7 +79,12 @@ function Post(props) {
 					</p>
 				</div>
 
-				{imageUrl && <img src={imageUrl} alt="Post attachment" />}
+				{imageUrl && (
+					<div className="post-photo">
+						<img className="post-photo-backdrop" src={imageUrl} alt="" aria-hidden="true" />
+						<img className="post-photo-image" src={imageUrl} alt="Post attachment" />
+					</div>
+				)}
 
 				{isEditing ? (
 					<EditPostForm

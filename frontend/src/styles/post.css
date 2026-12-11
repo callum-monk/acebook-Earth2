@@ -62,15 +62,37 @@
 	align-self: stretch;
 }
 
-.post > img {
-	/* let tall photos scale down without cropping or adding side bars */
-	align-self: flex-start;
-	max-width: calc(100% - 2rem);
+.post-photo {
+	position: relative;
+	display: grid;
+	place-items: center;
+	align-self: stretch;
+	overflow: hidden;
+	margin: 1rem 1rem 0;
+	background-color: var(--garden-inset);
+}
+
+/* spread the photo colours across the frame and soften the details */
+.post-photo-backdrop {
+	--photo-blur: 15px;
+	/* move the faded blur edges outside the clipped photo frame */
+	--photo-bleed: calc(3 * var(--photo-blur));
+	position: absolute;
+	inset: calc(-1 * var(--photo-bleed)) auto auto calc(-1 * var(--photo-bleed));
+	width: calc(100% + 2 * var(--photo-bleed));
+	height: calc(100% + 2 * var(--photo-bleed));
+	object-fit: fill;
+	filter: blur(var(--photo-blur));
+	opacity: 0.85;
+	pointer-events: none;
+}
+
+.post-photo-image {
+	position: relative;
+	max-width: 100%;
 	max-height: min(24rem, 60vh);
 	width: auto;
 	height: auto;
-	border-radius: 0.35rem;
-	margin: 1rem 0 0 1rem;
 }
 
 /* keep the editor aligned with the post text and photo */

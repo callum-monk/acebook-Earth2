@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 
 import { signup } from "../../services/authentication";
+import "../../styles/auth-form.css";
 
 export function SignupPage() {
 	const [username, setUsername] = useState("");
@@ -36,7 +37,7 @@ export function SignupPage() {
 	}
 
 	return (
-		<div className="sign-up-page">
+		<div className="sign-up-page auth-panel">
 			<h2>Signup</h2>
 			<form onSubmit={handleSubmit}>
 				<label htmlFor="username">Username:</label>
