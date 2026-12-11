@@ -22,5 +22,5 @@ export default function Avatar({ avatar }) {
         ? avatarImages[avatar]
         : avatar1;
 
-    return <img src={image} alt="" className="avatar" />;
+    return <img src={image} alt="avatar" className="avatar" />;
 }

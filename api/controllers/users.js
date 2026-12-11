@@ -27,8 +27,33 @@ async function create(req, res) {
 	}
 }
 
+async function updateAvatar(req, res, next) {
+	const avatar = req.body?.avatar;
+
+	if (!avatarPresets.includes(avatar)) {
+    return res.status(400).json({ message: "Invalid avatar choice" });
+	}
+
+	try {
+    const user = await User.findByIdAndUpdate(
+    	req.user_id,
+    	{ $set: { avatar } },
+    	{ returnDocument: "after", runValidators: true },
+    ).select("avatar");
+
+    if (!user) {
+    	return res.status(404).json({ message: "User not found" });
+    }
+
+    return res.status(200).json({ avatar: user.avatar });
+	} catch (error) {
+    return next(error);
+	}
+}
+
 const UsersController = {
 	create: create,
+	updateAvatar: updateAvatar,
 };
 
 module.exports = UsersController;
