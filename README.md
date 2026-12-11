@@ -1,10 +1,10 @@
-## 🌍 Earthbook 
+# 🌍 Earthbook 
 
 
 A social media platform for environmental friendly users
 
 
-### 🗂️ Table of Contents
+## 🗂️ Table of Contents
 
 - [Highlights](#-highlights)
 - [Overview](#-overview)
@@ -16,8 +16,7 @@ A social media platform for environmental friendly users
 
 
 
-### 🌟 Highlights
---- 
+## 🌟 Highlights 
 
 - Users can create, update and delete their posts
 - Posts can have text and image content
@@ -28,11 +27,10 @@ A social media platform for environmental friendly users
 
 
 
-### 🗺️ Overview
----
+## 🗺️ Overview
 
 
-#### 🧑‍💻👩‍💻 Team members
+### 🧑‍💻👩‍💻 Team members
 
 - [Callum Monk](https://github.com/callum-monk)
 - [Charlotte Potts](https://github.com/charlottepotts)
@@ -44,7 +42,7 @@ A social media platform for environmental friendly users
 
 
 
-#### 💻 Tech stack
+### 💻 Tech stack
 
 ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
 ![NodeJS](https://img.shields.io/badge/node.js-%236DA55F.svg?style=for-the-badge&logo=node.js&logoColor=white)
@@ -58,19 +56,19 @@ A social media platform for environmental friendly users
 
 
 
-### ▶️ How to use Earthbook
----
+## ▶️ How to use Earthbook
 
-#### 🚀 Online
+
+### 🚀 Online
 
 Earthbook is deployed on Render: https://acebook-frontend-opy1.onrender.com/ 
 
 
-#### 🛠️ Locally on your machine
+### 🛠️ Locally on your machine
 
 
-> ##### Prerequisites
-> - [Node.js](https://nodejs.org/en/download) (version 26 or >higher)
+> #### Prerequisites
+> - [Node.js](https://nodejs.org/en/download) (version 26 or higher)
 > - [MongoDB Community Edition](https://www.mongodb.com/docs/manual/administration/install-community/), installed and running
 
 1. Clone the repository into your desired folder 
@@ -109,8 +107,7 @@ Earthbook is deployed on Render: https://acebook-frontend-opy1.onrender.com/
 8. Navigate to `http://localhost:5173`, sign up and create your first post!
 
 
-### 🌱 Future Features
----
+## 🌱 Future Features
 
 
 - Users to be able to choose and edit their own profile picture
