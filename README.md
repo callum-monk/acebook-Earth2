@@ -1,126 +1,114 @@
-## Acebook MERN Template
+# 🌍 Earthbook 
 
-In this project, you are task with working on an existing application. A
-significant part of the challenge will be to familiarise yourself with the
-codebase you've inherited, as you work to **improve and extend** it.
 
-### Structure
+A social media platform for environmental friendly users
 
-This repo contains two applications:
 
-- A frontend React App
-- A backend api server
+## 🗂️ Table of Contents
 
-These two applications will communicate through HTTP requests, and need to be
-run separately.
+- [Highlights](#-highlights)
+- [Overview](#overview)
+- [Team Members](#team-members)
+- [Tech Stack](#-tech-stack)
+- [How to Use Earthbook](#how-to-use)
+- [Future Features](#-future-features)
 
-### Documentation
 
-[More documentation of the codebase and its architecture can be found here.](./DOCUMENTATION.md)
-It's recommended you all read the suggested docs _after making sure the whole
-setup below worked for everyone_. Then work together on a diagram describing how
-the application works.
 
-### Card wall
 
-[Trello Board](https://trello.com/invite/b/6b0d61f1fe06dd12f4d641ff/ATTI583a288b2c463c257812561498208b830EA9FC50/acebook-earth)
+## 🌟 Highlights 
 
-### Quickstart
+- Users can create, update and delete their posts
+- Posts can have text and image content
+- Users can like/unlike and comment on posts
+- Dynamic navbar that changes the links the user can see depending on login/logged out status
+- Real time updates on users' feedpage when a post is created, updated, liked, or commented on
+- Application automatically logs user out when login token expires after 10 minutes of inactivity
 
-### Install Node.js
 
-If you haven't already, make sure you have node and NVM installed.
+<a id="overview"></a>
+## 🗺️ Overview
 
-1. Install Node Version Manager (NVM)
+<a id="team-members"></a>
+### 🧑‍💻👩‍💻 Team members
+
+- [Callum Monk](https://github.com/callum-monk)
+- [Charlotte Potts](https://github.com/charlottepotts)
+- [Gwen Michailidis](https://github.com/gwenmich)
+- [James Bain](https://github.com/Bainsy139)
+- [Tisha Ray](https://github.com/TishRay)
+- [Zdravko Koev](https://github.com/Zak-Koev)
+
+
+
+
+### 💻 Tech stack
+
+![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
+![NodeJS](https://img.shields.io/badge/node.js-%236DA55F.svg?style=for-the-badge&logo=node.js&logoColor=white)
+![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
+![CSS](https://img.shields.io/badge/css-%23663399.svg?style=for-the-badge&logo=css&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white)
+![Testing-Library](https://img.shields.io/badge/TestingLibrary-%23E33332.svg?style=for-the-badge&logo=testing-library&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-%23252529.svg?style=for-the-badge&logo=vitest&logoColor=FCC72B)
+
+
+
+
+<a id="how-to-use"></a>
+## ▶️ How to use Earthbook
+
+
+### 🚀 Online
+
+Earthbook is deployed on Render: https://acebook-frontend-opy1.onrender.com/ 
+
+
+### 🛠️ Locally on your machine
+
+
+> #### Prerequisites
+> - [Node.js](https://nodejs.org/en/download) (version 26 or higher)
+> - [MongoDB Community Edition](https://www.mongodb.com/docs/manual/administration/install-community/), installed and running
+
+1. Clone the repository into your desired folder 
    ```
-   brew install nvm
+   git clone https://github.com/callum-monk/acebook-Earth2.git
    ```
-   Then follow the instructions to update your `~/.zshrc`.
-2. Open a new terminal
-3. Install the version of [Node.js](https://nodejs.org/en/) this project uses
-   (the latest LTS release, Node 26 at time of writing). From the root of the
-   project, run:
-   ```
-   nvm install
-   nvm use
-   ```
-   This reads the version from the `.nvmrc` file.
-
-### Set up your project
-
-1. Have one team member fork this repository
-2. Rename the fork to `acebook-<team name>`
-3. Every team member clone the fork to their local machine
-4. Install dependencies for both the `frontend` and `api` applications:
+2. `cd` into your folder
+3. Install dependencies in backend and frontend
    ```
    cd frontend
    npm install
    cd ../api
    npm install
    ```
-5. Install an ESLint plugin for your editor, for example
-   [ESLint for VSCode](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
-6. Install MongoDB - pick the latest version available, at the time of writing this, it's @8.0. 
+4. Create an `.env` file in the `api` folder
    ```
-   brew tap mongodb/brew
-   brew install mongodb-community@8.0
+   MONGODB_URL="mongodb://127.0.0.1:27017/acebook" (replace acebook with your own db name)
+   NODE_ENV="development"
+   JWT_SECRET="any-random-long-string"
+   FRONTEND_URL=http://localhost:5173
    ```
-   _Note:_ If you see a message that says
-   `If you need to have mongodb-community@8.0 first in your PATH, run:`, follow
-   the instruction. Restart your terminal after this.
-7. Start MongoDB
-
+5. Create an `.env` file in the `frontend` folder
    ```
-   brew services start mongodb-community@8.0
+   VITE_BACKEND_URL="http://localhost:3000"
    ```
+6. Start the server application:
+   ```
+   cd api
+   npm run dev
+   ```
+7. Start the front end application in a new terminal session:
+   ```
+   cd frontend
+   npm run dev
+   ```
+8. Navigate to `http://localhost:5173`, sign up and create your first post!
 
-### Setting up environment variables.
 
-We need to create two `.env` files, one in the frontend and one in the api.
+## 🌱 Future Features
 
-#### Frontend
-
-Create a file `frontend/.env` with the following contents:
-
-```
-VITE_BACKEND_URL="http://localhost:3000"
-```
-
-#### Backend
-
-Create a file `api/.env` with the following contents:
-
-```
-MONGODB_URL="mongodb://0.0.0.0/acebook"
-NODE_ENV="development"
-JWT_SECRET="secret"
-```
-
-For an explanation of these environment variables, see the documentation.
-
-### How to run the server and use the app
-
-1. Start the server application (in the `api` directory) in dev mode:
-
-```
-; cd api
-; npm run dev
-```
-
-2. Start the front end application (in the `frontend` directory)
-
-In a new terminal session...
-
-```
-; cd frontend
-; npm run dev
-```
-
-You should now be able to open your browser and go to
-`http://localhost:5173/signup` to create a new user.
-
-Then, after signing up, you should be able to log in by going to
-`http://localhost:5173/login`.
-
-After logging in, you won't see much but you can create posts using PostMan and
-they should then show up in the browser if you refresh the page.
+- Users to be able to follow/unfollow other users
+- Show followed users' posts at the top of the user's feed page
+- Show follower count on users' profile page
