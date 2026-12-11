@@ -11,6 +11,9 @@ const NavBar = (props) => {
 			{props.isLoggedIn ? (
 				<>
 					<NavLink to="/posts">Feed</NavLink>
+					{props.userId && (
+						<NavLink to={`/users/${encodeURIComponent(props.userId)}`}>Profile</NavLink>
+					)}
 					<LogoutButton setIsLoggedIn={props.setIsLoggedIn} />
 				</>
 			) : (

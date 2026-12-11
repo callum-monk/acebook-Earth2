@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import NavBar from "../../src/components/NavBar/NavBar";
+import Layout from "../../src/components/Layout";
 import { BrowserRouter, useNavigate } from "react-router";
 import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
@@ -32,11 +33,27 @@ describe("NavBar", () => {
     test("NavBar renders correct links when logged out", () => {
         render (
             <BrowserRouter>
-                <NavBar isLoggedIn={false}/>
+                <NavBar isLoggedIn={false} userId="test-user"/>
             </BrowserRouter>
         );
         expect(screen.getByRole("link", {name: "Sign Up"})).toBeTruthy();
         expect(screen.getByRole("link", {name: "Log In"})).toBeTruthy();
+        expect(screen.queryByRole("link", {name: "Profile"})).toBeNull();
+    });
+
+    test("links to the signed-in user's profile without loading any posts", () => {
+        const expiresAt = Math.floor(Date.now() / 1000) + 60;
+        const payload = btoa(JSON.stringify({ sub: "test-user", exp: expiresAt }));
+        localStorage.setItem("token", `header.${payload}.signature`);
+
+        try {
+            render(<BrowserRouter><Layout /></BrowserRouter>);
+
+            const profileLink = screen.getByRole("link", {name: "Profile"});
+            expect(profileLink.getAttribute("href")).toBe("/users/test-user");
+        } finally {
+            localStorage.removeItem("token");
+        }
     });
 
     test("NavBar renders links that lead to correct pages when logged out", () => {

@@ -1,7 +1,7 @@
 import { Outlet, useNavigate } from "react-router";
 import NavBar from "./NavBar/NavBar";
 import { useEffect, useState } from "react";
-import { isTokenValid, msUntilExpiry } from "../services/token";
+import { getTokenUserId, isTokenValid, msUntilExpiry } from "../services/token";
 
 function Layout() {
 	const navigate = useNavigate();
@@ -45,7 +45,11 @@ function Layout() {
 
 	return (
 		<>
-			<NavBar isLoggedIn={isLoggedIn} setIsLoggedIn={setIsLoggedIn} />
+			<NavBar
+				isLoggedIn={isLoggedIn}
+				setIsLoggedIn={setIsLoggedIn}
+				userId={getTokenUserId(localStorage.getItem("token"))}
+			/>
 			<main>
 				<Outlet context={{ setIsLoggedIn }} />
 			</main>
