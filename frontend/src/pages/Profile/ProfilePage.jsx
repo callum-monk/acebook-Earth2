@@ -32,7 +32,7 @@ export function ProfilePage() {
 
   return (
     <main>
-      <h1><Avatar/> {profile.user.username}</h1>
+      <h1><Avatar avatar={profile.user.avatar} /> {profile.user.username}</h1>
       {/* Render all of users posts */}
       {/* Ternary expression condition ? valueIfTrue : valueIfFalse */}
       {profile.posts.length === 0 ? (

@@ -6,7 +6,7 @@ const notifyPostsUpdated = require("../utils/notifyPostsUpdated");
 
 async function getAllPosts(req, res) {
 	const posts = await Post.find()
-		.populate("user", "username")
+		.populate("user", "username avatar")
 		.sort({ createdAt: -1, _id: -1 });
 	const token = generateToken(req.user_id);
 	// For LIKE?UNLIKE - make sure the posts output the uderID as well

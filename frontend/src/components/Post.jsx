@@ -68,7 +68,7 @@ function Post(props) {
   return (
     <>
       <article>
-        <Avatar/>
+        <Avatar avatar={props.post.user?.avatar} />
         <p>
           {props.post.user && (
             <Link to={`/users/${props.post.user._id}`}>

@@ -1,6 +1,8 @@
 const mongoose = require("mongoose");
 const bcrypt = require("bcrypt");
 
+const avatarPresets = require("../lib/avatarPresets");
+
 const UserSchema = new mongoose.Schema({
 	username: {
 		type: String,
@@ -30,6 +32,11 @@ const UserSchema = new mongoose.Schema({
 			message:
 				"Password needs to contain at least 1 lowercase letter, 1 uppercase letter and 1 digit",
 		},
+	},
+	avatar: {
+		type: String,
+		enum: ["default", ...avatarPresets],
+		default: "default",
 	},
 });
 
