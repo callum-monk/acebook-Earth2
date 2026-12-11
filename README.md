@@ -1,4 +1,4 @@
-## Acebook 
+## Earthbook 
 
 
 A social media platform for environmental friendly users
@@ -9,9 +9,9 @@ A social media platform for environmental friendly users
 - [Highlights](#-highlights)
 - [Overview](#-overview)
 - [Team Members](#-team-members)
-- [Purpose of Acebook](#-purpose-of-acebook)
+- [Purpose of Earthbook](#-purpose-of-earthbook)
 - [Tech Stack](#-tech-stack)
-- [How to Use Acebook](#️-how-to-use-acebook)
+- [How to Use Earthbook](#️-how-to-use-earthbook)
 - [Future Features](#-future-features)
 
 
@@ -56,12 +56,12 @@ A social media platform for environmental friendly users
 
 
 
-### ▶️ How to use Acebook
+### ▶️ How to use Earthbook
 ---
 
 #### 🚀 Online
 
-Acebook is deployed on Render: https://acebook-frontend-opy1.onrender.com/ 
+Earthbook is deployed on Render: https://acebook-frontend-opy1.onrender.com/ 
 
 
 #### 🛠️ Locally on your machine
