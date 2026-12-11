@@ -2,6 +2,7 @@ import{ useState } from "react";
 import { Link } from "react-router";
 import EditPostForm from "./EditPostForm";
 import CommentList from "./CommentList";
+import Avatar from "./avatar";
 import formatDate from "../utils/formatDate";
 import PostImage from "./PostImage";
 import PostActions from "./PostActions";
@@ -23,11 +24,11 @@ function Post(props) {
   if (currentUserId) {
     isOwner = authorId === currentUserId;
   }
-
   
   return (
     <>
       <article>
+        <Avatar avatar={props.post.user?.avatar} />
         <p>
           {post.user && (
             <Link to={`/users/${post.user._id}`}>

@@ -5,7 +5,7 @@ const { isObjectIdOrHexString } = require("mongoose");
 
 async function getAllPosts(req, res) {
 	const posts = await Post.find()
-		.populate("user", "username")
+		.populate("user", "username avatar")
 		.sort({ createdAt: -1, _id: -1 });
 	const token = generateToken(req.user_id);
 	const userId = req.user_id;
