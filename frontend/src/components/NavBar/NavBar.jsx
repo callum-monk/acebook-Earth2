@@ -1,21 +1,25 @@
 import LogoutButton from "../LogoutButton";
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
+import "../../styles/navbar.css";
 
 const NavBar = (props) => {
 	return (
 		<nav className="nav">
 			<h3>
-				<Link to="/">Acebook</Link>
+				<Link to="/">EarthBook</Link>
 			</h3>
 			{props.isLoggedIn ? (
 				<>
-					<Link to="/posts">Feed</Link>
+					<NavLink to="/posts">Feed</NavLink>
+					{props.userId && (
+						<NavLink to={`/users/${encodeURIComponent(props.userId)}`}>Profile</NavLink>
+					)}
 					<LogoutButton setIsLoggedIn={props.setIsLoggedIn} />
 				</>
 			) : (
 				<>
-					<Link to="/signup">Sign Up</Link>
-					<Link to="/login">Log In</Link>
+					<NavLink to="/signup">Sign Up</NavLink>
+					<NavLink to="/login">Log In</NavLink>
 				</>
 			)}
 		</nav>

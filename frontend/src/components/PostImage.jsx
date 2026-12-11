@@ -31,7 +31,12 @@ function PostImage ({postId, contentType, setImageUrl, imageUrl}) {
 
         if (!imageUrl) return null;
 
-        return <img src={imageUrl} alt="Post attachment"/>;
+        return (
+            <div className="post-photo">
+                <img className="post-photo-backdrop" src={imageUrl} alt="" aria-hidden="true" />
+                <img className="post-photo-image" src={imageUrl} alt="Post attachment" />
+            </div>
+        );
 
 }
 

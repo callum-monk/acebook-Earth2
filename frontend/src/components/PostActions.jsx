@@ -18,13 +18,13 @@ function PostActions ({
         />
 
         {isOwner && (
-            <>
-            <button onClick={onEdit}>Edit Post</button>
-            <DeletePostButton
-                postId={postId}
-                onDeleted={onDeleted}
-            />
-        </>
+            <div className="post-owner-actions">
+                <button onClick={onEdit}>Edit Post</button>
+                <DeletePostButton
+                    postId={postId}
+                    onDeleted={onDeleted}
+                />
+            </div>
         )}
     </>
     );

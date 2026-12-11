@@ -53,7 +53,7 @@ export function ProfilePage() {
     : "avatar1";
 
   return (
-    <main>
+    <main className="profile-page">
       <h1><Avatar avatar={profile.user.avatar} /> {profile.user.username}</h1>
       {profile.viewerUserId === profile.user._id && (
         <fieldset disabled={isSavingAvatar}>
@@ -83,6 +83,8 @@ export function ProfilePage() {
             post={post}
             userId={profile.viewerUserId}
             onLiked={refreshProfile}
+            onDeleted={refreshProfile}
+            onEdited={refreshProfile}
           />
         ))
       )}

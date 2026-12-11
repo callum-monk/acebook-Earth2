@@ -1,0 +1,64 @@
+/* use the same paper panel and sage title bar as the feed */
+.auth-panel {
+	box-sizing: border-box;
+	width: calc(100% - 2rem);
+	max-width: 28rem;
+	margin: 2rem auto;
+	border: 1px solid var(--garden-border);
+	background-color: var(--garden-panel);
+	box-shadow: var(--garden-shadow);
+	text-align: start;
+}
+
+.auth-panel > h2 {
+	margin: 0;
+	padding: 0.75rem 1rem;
+	border-bottom: 1px solid var(--garden-border);
+	border-inline-start: 0.3rem solid var(--garden-accent);
+	background-color: var(--garden-title);
+	font-size: 1.25rem;
+}
+
+.auth-panel form {
+	display: grid;
+	gap: 0.5rem;
+	padding: 1rem;
+}
+
+.auth-panel label {
+	font-weight: 600;
+}
+
+.auth-panel input:not([type="submit"]) {
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	margin-bottom: 0.5rem;
+	padding: 0.4rem 0.65rem;
+	border: 1px solid var(--garden-border);
+	background-color: var(--garden-textarea);
+	color: inherit;
+	font: inherit;
+}
+
+.auth-panel input[type="submit"] {
+	justify-self: start;
+	min-height: 2.25rem;
+	padding: 0.4rem 0.65rem;
+	border: 1px solid var(--garden-border);
+	background-color: var(--garden-title);
+	box-shadow: var(--garden-shadow);
+	color: inherit;
+	font: 700 1rem / 1.25 var(--garden-button-font);
+	cursor: pointer;
+}
+
+.auth-panel input[type="submit"]:hover {
+	background-color: var(--garden-button);
+}
+
+.auth-panel .errorMessage {
+	margin: 0.5rem 0 0;
+	color: #8b3325;
+	overflow-wrap: anywhere;
+}

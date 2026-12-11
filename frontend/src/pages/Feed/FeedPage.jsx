@@ -38,7 +38,7 @@ export function FeedPage() {
 	usePostsSocket(fetchPosts);
 
 	return (
-		<>
+		<div className="feed-page">
 			<h2>Posts</h2>
 
 			<CreatePostForm
@@ -58,6 +58,6 @@ export function FeedPage() {
 				/>
 				))}
 			</div>
-		</>
+		</div>
 	);
 }

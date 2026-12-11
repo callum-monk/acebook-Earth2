@@ -2,3 +2,40 @@
 	width: 100%;
 	text-align: center;
 }
+
+a {
+	text-decoration: none;
+}
+
+/* give the profile name the same title bar as the feed */
+.profile-page > h1,
+.feed-page > h2 {
+	box-sizing: border-box;
+	width: calc(100% - 2rem);
+	max-width: 44rem;
+	margin: 1.5rem auto 1rem;
+	padding: 0.5rem 1rem;
+	border: 1px solid var(--garden-border);
+	border-radius: 0;
+	background: var(--garden-title);
+	box-shadow: var(--garden-shadow);
+	font-size: 1.25rem;
+	text-align: start;
+	overflow-wrap: anywhere;
+}
+
+.profile-page > h1 {
+	/* centre the avatar and name together on the same horizontal line */
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 0.75rem;
+	padding-block: 0.75rem;
+	border-bottom: 3px double var(--garden-border);
+	font-size: clamp(1.5rem, 4vw, 2rem);
+	text-align: center;
+}
+
+.profile-page > h1 > .avatar {
+	flex-shrink: 0;
+}

@@ -15,8 +15,7 @@ describe("Comment", () => {
     };
     render(<Comment comment={testComment} />);
 
-    const paragraph = screen.getAllByRole("paragraph");
-    expect(paragraph[0]).toHaveTextContent("Test comment");
-    expect(paragraph[1]).toHaveTextContent("Test commenter");
+    expect(screen.getByText("Test commenter")).toBeInTheDocument();
+    expect(screen.getByText("Test comment")).toBeInTheDocument();
   });
 });

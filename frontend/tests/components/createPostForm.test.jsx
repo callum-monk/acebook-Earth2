@@ -22,6 +22,15 @@ vi.mock("react-router", () => {
   };
 });
 
+vi.mock("../../src/services/socket", () => ({
+  socket: { on: vi.fn(), off: vi.fn(), connect: vi.fn(), disconnect: vi.fn() },
+}));
+
+vi.mock("../../src/services/comments", () => ({
+  getComments: async () => ({ comment: [], token: "newToken" }),
+  createComment: vi.fn(),
+}));
+
 describe("Create Post Form", () => {
   beforeEach(() => {
     vi.resetAllMocks();
@@ -232,9 +241,10 @@ describe("Create Post Form", () => {
         expect(createPost).toHaveBeenCalledWith(
             "Hello everyone!",
             picFile,
-            "finalToken"
+            "newToken"
         );
         expect(await screen.findByText("Hello everyone!")).toBeTruthy();
         expect(await screen.findByRole("img", {name: "Post attachment"})).toBeTruthy();
-      });
     });
+
+});

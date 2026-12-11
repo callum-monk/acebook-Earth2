@@ -9,7 +9,11 @@ function LogoutButton(props) {
 		navigate("/");
 	}
 
-	return <button onClick={logOut}>Log out</button>;
+	return (
+		<button className="logout-button" onClick={logOut}>
+			Log out
+		</button>
+	);
 }
 
 export default LogoutButton;

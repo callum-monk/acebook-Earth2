@@ -12,6 +12,14 @@ export const isTokenValid = (token) => {
   }
 }
 
+// read the signed-in user's id for the profile link
+export function getTokenUserId(token) {
+  if (!isTokenValid(token)) return null;
+
+  const { sub } = jwtDecode(token);
+  return typeof sub === "string" && sub ? sub : null;
+}
+
 // if user is unauthorised ie the token is expired or invalid
 // the token is deleted and creates a relevant event (used in Layout component)
 export const handleExpiredToken = (response) => {

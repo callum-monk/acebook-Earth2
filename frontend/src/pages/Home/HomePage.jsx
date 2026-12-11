@@ -2,8 +2,8 @@ import "./HomePage.css";
 
 export function HomePage() {
 	return (
-		<div className="home">
-			<h1>Welcome to Acebook!</h1>
+		<div className="home-page">
+			<h1>Welcome to EarthBook!</h1>
 		</div>
 	);
 }

@@ -1,15 +1,33 @@
 :root {
-	font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+	font-family: var(--garden-font);
+	/* use paper and sage surfaces with forest green outlines */
+	--garden-text: #173524;
+	--garden-link: #285636;
+	--garden-border: #376047;
+	--garden-panel: #f8f5e8;
+	--garden-inset: #e2ead8;
+	--garden-title: #b6cba1;
+	--garden-button: #e8eddc;
+	--garden-accent: #b27e23;
+	--garden-forest: #1e3e2b;
+	--garden-textarea: #fcfaf3;
+	--garden-shadow: 2px 2px 0 var(--garden-border);
+	--garden-font: "Courier New", monospace;
+	--garden-button-font: Tahoma, Verdana, system-ui, sans-serif;
+	--garden-divider: 2px dotted var(--garden-border);
+	--dark-gray: var(--garden-text);
+	--middle-green: var(--garden-link);
+	--color-page-background: #dce7d7;
 }
 
 a {
 	font-weight: 500;
-	color: #646cff;
-	text-decoration: inherit;
+	color: var(--dark-gray);
+	text-decoration: none;
 }
 
 a:hover {
-	color: #535bf2;
+	color: var(--middle-green);
 }
 
 body {
@@ -17,6 +35,8 @@ body {
 	display: flex;
 	min-width: 320px;
 	min-height: 100vh;
+	color: var(--garden-text);
+	background-color: var(--color-page-background);
 }
 
 h1 {
@@ -24,9 +44,52 @@ h1 {
 	line-height: 1.1;
 }
 
-.nav {
-	display: flex;
-	justify-content: space-around;
-	align-items: center;
-	background-color: antiquewhite;
+/* share the same outline across buttons and text boxes */
+button,
+input::file-selector-button,
+textarea {
+	box-sizing: border-box;
+	border: 1px solid var(--garden-border);
+	border-radius: 0;
+	background: #fff;
+	color: inherit;
+}
+
+/* let the file picker inherit the page font before styling its button */
+input[type="file"],
+button,
+input::file-selector-button,
+textarea {
+	font: inherit;
+	line-height: 1.25;
+}
+
+button,
+input::file-selector-button {
+	font-family: var(--garden-button-font);
+	background: var(--garden-button);
+	box-shadow: var(--garden-shadow);
+	font-weight: 700;
+	min-height: 2.25rem;
+	padding: 0.4rem 0.65rem;
+	cursor: pointer;
+}
+
+textarea {
+	padding: 0.4rem 0.65rem;
+}
+
+button:hover,
+input::file-selector-button:hover {
+	background: var(--garden-title);
+}
+
+button:active,
+input::file-selector-button:active {
+	box-shadow: inset 0 1px 3px rgb(30 62 43 / 30%);
+}
+
+:focus-visible {
+	outline: 2px solid var(--garden-link);
+	outline-offset: 2px;
 }
