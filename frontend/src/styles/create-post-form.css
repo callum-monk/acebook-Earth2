@@ -5,10 +5,10 @@
 	max-width: 44rem;
 	margin: 1.5rem auto;
 	padding: 1rem;
-	border: 1px solid var(--sky-border);
-	border-radius: 0.2rem;
-	box-shadow: var(--sky-shadow);
-	background-color: var(--sky-panel);
+	border: 1px solid var(--garden-border);
+	border-radius: 0;
+	box-shadow: var(--garden-shadow);
+	background-color: var(--garden-panel);
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
@@ -22,13 +22,13 @@
 	align-self: stretch;
 	margin: -1rem -1rem 0.25rem;
 	padding: 0.5rem 1rem;
-	background: var(--sky-title);
-	border-bottom: 1px solid var(--sky-border);
+	background: var(--garden-title);
+	border-bottom: 1px solid var(--garden-border);
 }
 
 .create-post-form textarea {
-	background-color: white;
-	border-color: var(--sky-border);
+	background-color: var(--garden-textarea);
+	border-color: var(--garden-border);
 	width: 100%;
 	min-height: 5rem;
 	resize: vertical;
@@ -41,5 +41,6 @@
 
 .create-post-form button[type="submit"] {
 	margin-top: 0.5rem;
-	align-self: flex-end;
+	align-self: flex-start;
+	background: var(--garden-title);
 }

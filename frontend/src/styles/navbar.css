@@ -1,21 +1,21 @@
-/* keep the glossy toolbar full width */
+/* frame the navigation with the darkest garden green */
 .nav {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.5rem 1.25rem;
 	padding: 0.5rem max(1rem, calc((100% - 72rem) / 2));
-	background: var(--sky-title);
-	color: var(--sky-text);
-	border-bottom: 1px solid var(--sky-border);
-	box-shadow: var(--sky-shadow);
+	background: var(--garden-forest);
+	color: var(--garden-panel);
+	border-bottom: 3px double var(--garden-title);
+	box-shadow: var(--garden-shadow);
 	text-align: start;
 }
 
 .nav h3 {
 	margin: 0;
 	padding-inline-end: 1.25rem;
-	border-inline-end: 1px solid var(--sky-border);
+	border-inline-end: 1px solid var(--garden-border);
 	font-size: 1.25rem;
 }
 
@@ -31,17 +31,20 @@
 .nav > a {
 	padding: 0.35rem 0.65rem;
 	border: 1px solid transparent;
-	border-radius: 0.2rem;
+	border-radius: 0;
 }
 
 .nav > a[aria-current="page"],
 .nav > a:hover {
-	background: var(--sky-button);
-	border-color: var(--sky-border);
+	background: var(--garden-title);
+	color: var(--garden-text);
+	border-color: var(--garden-border);
 }
 
 .nav .logout-button {
+	font-family: var(--garden-font);
 	margin-inline-start: auto;
+	color: var(--garden-text);
 }
 
 @media (max-width: 28rem) {
