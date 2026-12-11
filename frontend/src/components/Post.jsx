@@ -1,7 +1,8 @@
-import { useState, useEffect } from "react";
-import DeletePostButton from "./DeletePostButton";
-import LikePostButton from "./LikePostButton";
-import { getPostImage } from "../services/posts";
+import { useState } from "react";
+import PostActions from "./PostActions";
+import PostImage from "./PostImage";
+import Avatar from "./avatar";
+import formatDate from "../utils/formatDate";
 import { Link } from "react-router";
 import EditPostForm from "./EditPostForm";
 import "../styles/post.css";
@@ -23,50 +24,16 @@ function Post(props) {
 		isOwner = authorId === currentUserId;
 	}
 
-	const formatDate = (isoString) =>
-		new Date(isoString).toLocaleString("en-GB", {
-			dateStyle: "medium",
-			timeStyle: "short",
-		});
-
-	// Editing features
-	// Replaced by isOwner: const isUserAuthor = props.userId === props.post.user._id.toString()
-
 	const [isEditing, setIsEditing] = useState(false);
 	const [message, setMessage] = useState(props.post.message);
 
 	const [imageUrl, setImageUrl] = useState(null);
 
-	useEffect(() => {
-		let objectUrl;
-
-		const fetchImage = async () => {
-			try {
-				const token = localStorage.getItem("token");
-				const imageBlob = await getPostImage(props.post._id, token);
-				console.log(imageBlob);
-				objectUrl = URL.createObjectURL(imageBlob);
-				setImageUrl(objectUrl);
-			} catch (error) {
-				console.error(error);
-			}
-		};
-		if (props.post.img?.contentType) {
-			fetchImage();
-		}
-
-		return () => {
-			if (objectUrl) {
-				URL.revokeObjectURL(objectUrl);
-			}
-		};
-	}, [props.post._id, props.post.img?.contentType]);
-
 	return (
 		<>
 			<article className="post">
-				{/* img pfp here with a div wrapping it + the div below for flex */}
 				<div className="username-datetime">
+					<Avatar avatar={props.post.user?.avatar} />
 					<p className="username">
 						{props.post.user && (
 							<Link to={`/users/${props.post.user._id}`}>
@@ -79,12 +46,12 @@ function Post(props) {
 					</p>
 				</div>
 
-				{imageUrl && (
-					<div className="post-photo">
-						<img className="post-photo-backdrop" src={imageUrl} alt="" aria-hidden="true" />
-						<img className="post-photo-image" src={imageUrl} alt="Post attachment" />
-					</div>
-				)}
+				<PostImage
+					postId={props.post._id}
+					contentType={props.post.img?.contentType}
+					setImageUrl={setImageUrl}
+					imageUrl={imageUrl}
+				/>
 
 				{isEditing ? (
 					<EditPostForm
@@ -104,24 +71,14 @@ function Post(props) {
 					<p className="likes-count">
 						Likes: {props.post.likes?.length ?? 0}
 					</p>
-					<LikePostButton
+					<PostActions
 						postId={props.post._id}
-						onLiked={props.onLiked}
 						likedByMe={likedByMe}
+						isOwner={isOwner}
+						onLiked={props.onLiked}
+						onDeleted={props.onDeleted}
+						onEdit={() => setIsEditing(true)}
 					/>
-
-					{isOwner && (
-						<div className="post-owner-actions">
-							<button onClick={() => setIsEditing(true)}>
-								Edit Post
-							</button>
-							<DeletePostButton
-								postId={props.post._id}
-								onDeleted={props.onDeleted}
-							/>
-						</div>
-					)}
-					
 				</div>
 				<CommentList post_id={props.post._id} />
 			</article>

@@ -2,6 +2,7 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import { vi } from "vitest";
 import "@testing-library/jest-dom/vitest";
 import Post from "../../src/components/Post";
+import PostImage from "../../src/components/PostImage";
 import userEvent from "@testing-library/user-event";
 import { deleteImage, editPost, getPostImage } from "../../src/services/posts";
 

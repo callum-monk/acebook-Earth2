@@ -198,7 +198,6 @@ describe("Create Post Form", () => {
         localStorage.setItem("token", "testToken");
         const picFile = new File(['fake image content'], 'file.png', { type: 'image/png' })
 
-
         getPosts.mockResolvedValueOnce({
             posts: [],
             token: "newToken"

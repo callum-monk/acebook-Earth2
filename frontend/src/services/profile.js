@@ -13,6 +13,8 @@ export async function getProfile(userId, token) {
     requestOptions,
   );
 
+
+  
   const data = await response.json();
 
   if (!response.ok) {
@@ -25,4 +27,21 @@ export async function getProfile(userId, token) {
 
   // console.log("Profile API:", response.url, response.status, data);
   return data;
+}
+
+export async function updateAvatar(avatar, token) {
+  const response = await fetch(`${BACKEND_URL}/users/me/avatar`, {
+    method: "PATCH",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ avatar }),
+  });
+
+  if (!response.ok) {
+    handleExpiredToken(response);
+    const data = await response.json().catch(() => null);
+    throw new Error(data?.message || "Unable to update avatar");
+  }
 }

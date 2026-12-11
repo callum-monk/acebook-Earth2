@@ -3,8 +3,8 @@ import { useNavigate } from "react-router";
 import { CreatePostForm } from "../../components/CreatePostForm";
 import { getPosts } from "../../services/posts";
 import Post from "../../components/Post";
-import { socket } from "../../services/socket";
 import { saveToken } from "../../services/token";
+import { usePostsSocket } from "../../hooks/usePostsSocket";
 
 
 export function FeedPage() {
@@ -12,67 +12,50 @@ export function FeedPage() {
 	const [userId, setUserId] = useState(null);
 	const navigate = useNavigate();
 
-	const fetchPosts = useCallback(() => {
+	const fetchPosts = useCallback(async () => {
 		const token = localStorage.getItem("token");
+
 		if (!token) {
 			navigate("/login");
 			return;
 		}
 
-		return getPosts(token)
-			.then((data) => {
-				saveToken(data.token); 
-				setPosts(data.posts);
-				setUserId(data.userId);
-			})
-			.catch((err) => {
-				console.error(err);
-				navigate("/login");
-			});
+		try {
+			const data = await getPosts(token);
+			saveToken(data.token); 
+			setPosts(data.posts);
+			setUserId(data.userId);
+		} catch (error) {
+			console.error(error);
+			navigate("/login");
+		}
 	}, [navigate]);
 
 	useEffect(() => {
 		fetchPosts();
 	}, [fetchPosts]);
 
-	useEffect(() => {
-		// the function that runs when the postUdated event is received - and fetches new posts
-		const handlePostsUpdated = () => {
-			console.log("postsUpdated event received");
-			fetchPosts();
-		};
-
-		// refreshes the posts feed whenever a users socket reconnects after being disconnected (no page refresh needed)
-		const handleConnect = () => {
-			console.log("Socket connected - refreshing feed");
-			fetchPosts();
-		};
-
-		// when the postsUpdated event is received = execute the handlePostsUpdated function
-		socket.on("postsUpdated", handlePostsUpdated);
-		socket.on("connect", handleConnect);
-
-		socket.connect();
-
-		return () => {
-			// remove the event listener when the user leaves the feedpage
-			socket.off("postsUpdated", handlePostsUpdated);
-			socket.off("connect", handleConnect)
-			socket.disconnect();
-		};
-		// [] = dependency array
-	}, [fetchPosts]);
+	usePostsSocket(fetchPosts);
 
 	return (
 		<div className="feed-page">
 			<h2>Posts</h2>
+
 			<CreatePostForm
 				token={localStorage.getItem("token")}
 				onPostCreated={fetchPosts}
 			/>
+
 			<div className="feed" role="feed">
 				{posts.map((post) => (
-					<Post post={post} onLiked={fetchPosts} key={post._id} userId={userId} onDeleted={fetchPosts} onEdited={fetchPosts}/>
+					<Post 
+					key={post._id}
+					post={post} 
+					onLiked={fetchPosts} 
+					userId={userId} 
+					onDeleted={fetchPosts} 
+					onEdited={fetchPosts}
+				/>
 				))}
 			</div>
 		</div>
