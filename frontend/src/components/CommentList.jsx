@@ -33,10 +33,10 @@ function CommentList(props) {
 			});
 	}, [props.post_id, navigate]);
 
-	// fetch comments when the component loads
+	// refresh comments when the post loads or its author chooses a new avatar
 	useEffect(() => {
 		fetchComments();
-	}, [fetchComments]);
+	}, [fetchComments, props.postAuthorAvatar]);
 
 	// listen for events
 	useEffect(() => {

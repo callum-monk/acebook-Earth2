@@ -25,8 +25,17 @@ a {
 }
 
 .profile-page > h1 {
+	/* centre the avatar and name together on the same horizontal line */
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 0.75rem;
 	padding-block: 0.75rem;
 	border-bottom: 3px double var(--garden-border);
 	font-size: clamp(1.5rem, 4vw, 2rem);
 	text-align: center;
+}
+
+.profile-page > h1 > .avatar {
+	flex-shrink: 0;
 }

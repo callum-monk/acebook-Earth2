@@ -34,16 +34,18 @@ function Post(props) {
 			<article className="post">
 				<div className="username-datetime">
 					<Avatar avatar={props.post.user?.avatar} />
-					<p className="username">
-						{props.post.user && (
-							<Link to={`/users/${props.post.user._id}`}>
-								{props.post.user.username}
-							</Link>
-						)}
-					</p>
-					<p className="date-time-stamp">
-						{formatDate(props.post.createdAt)}
-					</p>
+					<div className="post-author-details">
+						<p className="username">
+							{props.post.user && (
+								<Link to={`/users/${props.post.user._id}`}>
+									{props.post.user.username}
+								</Link>
+							)}
+						</p>
+						<p className="date-time-stamp">
+							{formatDate(props.post.createdAt)}
+						</p>
+					</div>
 				</div>
 
 				<PostImage
@@ -80,7 +82,10 @@ function Post(props) {
 						onEdit={() => setIsEditing(true)}
 					/>
 				</div>
-				<CommentList post_id={props.post._id} />
+				<CommentList
+					post_id={props.post._id}
+					postAuthorAvatar={props.post.user?.avatar}
+				/>
 			</article>
 		</>
 	);
