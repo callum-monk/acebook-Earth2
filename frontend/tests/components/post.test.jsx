@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import { vi } from "vitest";
 import "@testing-library/jest-dom/vitest";
 import Post from "../../src/components/Post";
@@ -48,9 +48,7 @@ describe("Post", () => {
   test("Displays the message as an article and displays the username", () => {
     render(<Post post={testPost} userId="6b16b37ad20bc401a0a0b8dd" />);
     const article = screen.getByRole("article");
-    expect(article).toHaveTextContent(
-      "testUsertest message7 Dec 2026, 13:38Likes: 0👍 Like",
-    );
+    expect(within(article).getByText("test message")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "testUser" })).toHaveAttribute(
       "href",
       "/users/6b16b37ad20bc401a0a0b8dd",

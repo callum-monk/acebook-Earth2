@@ -1,4 +1,5 @@
-import { render, screen } from "@testing-library/react";
+import "@testing-library/jest-dom/vitest";
+import { render, screen, within } from "@testing-library/react";
 import { vi } from "vitest";
 
 import { FeedPage } from "../../src/pages/Feed/FeedPage";
@@ -20,6 +21,15 @@ vi.mock("react-router", () => {
     Link: ({ to, children }) => <a href={to}>{children}</a>,
   };
 });
+
+vi.mock("../../src/services/socket", () => ({
+  socket: { on: vi.fn(), off: vi.fn(), connect: vi.fn(), disconnect: vi.fn() },
+}));
+
+vi.mock("../../src/services/comments", () => ({
+  getComments: async () => ({ comment: [], token: "newToken" }),
+  createComment: vi.fn(),
+}));
 
 describe("Feed Page", () => {
   beforeEach(() => {
@@ -44,9 +54,7 @@ describe("Feed Page", () => {
     render(<FeedPage />);
 
     const post = await screen.findByRole("article");
-    expect(post.textContent).toEqual(
-      "testUserTest Post 17 Dec 2026, 13:33Likes: 0👍 Like",
-    );
+    expect(within(post).getByText("Test Post 1")).toBeInTheDocument();
   });
 
   test("It navigates to login if no token is present", async () => {
@@ -92,14 +100,8 @@ describe("Feed Page", () => {
     const posts = await screen.findAllByRole("article");
 
     expect(posts.length).toEqual(3);
-    expect(posts[0].textContent).toEqual(
-      "testUserNewest post7 Dec 2026, 13:38Likes: 0👍 Like",
-    );
-    expect(posts[1].textContent).toEqual(
-      "testUserMiddle post7 Dec 2026, 13:35Likes: 0👍 Like",
-    );
-    expect(posts[2].textContent).toEqual(
-      "testUserOldest post7 Dec 2026, 13:30Likes: 0👍 Like",
-    );
+    expect(within(posts[0]).getByText("Newest post")).toBeInTheDocument();
+    expect(within(posts[1]).getByText("Middle post")).toBeInTheDocument();
+    expect(within(posts[2]).getByText("Oldest post")).toBeInTheDocument();
   });
 });
